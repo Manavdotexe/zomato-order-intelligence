@@ -1,0 +1,3 @@
+model,train_pr_auc,test_pr_auc,depth,leaves
+Unlimited Decision Tree,1.0,0.07782273513628,28,805
+Pruned Decision Tree,0.24876655272327147,0.18618085420465538,10,22

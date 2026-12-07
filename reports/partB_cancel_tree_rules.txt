@@ -1,0 +1,46 @@
+|--- numeric__distance_km <= 8.265
+|   |--- categorical__payment_mode_cod <= 0.500
+|   |   |--- numeric__order_value_inr <= 1073.500
+|   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  1073.500
+|   |   |   |--- categorical__weather_heavy_rain <= 0.500
+|   |   |   |   |--- class: 0
+|   |   |   |--- categorical__weather_heavy_rain >  0.500
+|   |   |   |   |--- class: 0
+|   |--- categorical__payment_mode_cod >  0.500
+|   |   |--- numeric__order_value_inr <= 1150.000
+|   |   |   |--- numeric__avg_prep_min <= 6.550
+|   |   |   |   |--- class: 0
+|   |   |   |--- numeric__avg_prep_min >  6.550
+|   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  1150.000
+|   |   |   |--- numeric__order_value_inr <= 1160.500
+|   |   |   |   |--- class: 1
+|   |   |   |--- numeric__order_value_inr >  1160.500
+|   |   |   |   |--- numeric__distance_km <= 6.100
+|   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |--- numeric__distance_km >  6.100
+|   |   |   |   |   |--- class: 0
+|--- numeric__distance_km >  8.265
+|   |--- categorical__weather_heavy_rain <= 0.500
+|   |   |--- numeric__order_value_inr <= 614.000
+|   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  614.000
+|   |   |   |--- categorical__payment_mode_cod <= 0.500
+|   |   |   |   |--- class: 0
+|   |   |   |--- categorical__payment_mode_cod >  0.500
+|   |   |   |   |--- numeric__promo_used <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__promo_used >  0.500
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__weather_heavy_rain >  0.500
+|   |   |--- numeric__rating <= 3.750
+|   |   |   |--- class: 0
+|   |   |--- numeric__rating >  3.750
+|   |   |   |--- categorical__cuisine_Desserts <= 0.500
+|   |   |   |   |--- numeric__hour_sin <= -0.604
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- numeric__hour_sin >  -0.604
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__cuisine_Desserts >  0.500
+|   |   |   |   |--- class: 0

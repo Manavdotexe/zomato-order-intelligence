@@ -1,0 +1,13 @@
+{
+    "model": "XGBoost",
+    "threshold": 0.61,
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15,
+    "selection_method": "5-fold stratified out-of-fold training probabilities",
+    "threshold_candidates": [
+        0.05,
+        0.95,
+        0.01
+    ],
+    "oof_cost_per_1000": 6230.142140468227
+}

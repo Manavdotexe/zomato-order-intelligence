@@ -1,0 +1,35 @@
+feature,mean_abs_shap
+numeric__distance_km,0.49588183
+numeric__order_value_inr,0.46516126
+categorical__payment_mode_cod,0.41911155
+numeric__promo_used,0.27884224
+numeric__avg_prep_min,0.16638134
+categorical__weather_heavy_rain,0.14280295
+numeric__rating,0.122511506
+numeric__restaurant_order_frequency,0.10589326
+numeric__items,0.09331499
+numeric__hour,0.09147513
+numeric__price_tier,0.059160125
+numeric__distance_rain_interaction,0.05751648
+categorical__city_Mumbai,0.050310284
+categorical__payment_mode_card,0.041688684
+numeric__hour_sin,0.040571783
+categorical__payment_mode_upi,0.040075585
+categorical__distance_band_long,0.03997855
+categorical__payment_mode_wallet,0.037616972
+categorical__cuisine_Chinese,0.037470613
+categorical__city_Delhi,0.035121314
+categorical__weather_rain,0.031090973
+categorical__city_Hyderabad,0.02758508
+categorical__city_Pune,0.027448278
+categorical__cuisine_South Indian,0.025963828
+categorical__cuisine_Desserts,0.022995714
+numeric__hour_cos,0.020622004
+categorical__distance_band_short,0.020022394
+categorical__distance_band_medium,0.019288834
+categorical__cuisine_North Indian,0.016419902
+numeric__is_peak_hour,0.013798168
+categorical__city_Bengaluru,0.012168188
+categorical__cuisine_Pizza,0.011977997
+categorical__cuisine_Biryani,0.011922919
+categorical__weather_clear,0.005333142
