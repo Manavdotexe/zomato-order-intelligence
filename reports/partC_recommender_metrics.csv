@@ -1,0 +1,2 @@
+number_of_users,number_of_restaurants,observed_ratings,possible_ratings,sparsity,baseline_rmse,item_rmse,improvement_percent,training_ratings,testing_ratings
+2996,80,19694,239680,0.9178321094793057,1.1751047618172348,1.005450194171044,14.437399384190158,15755,3939

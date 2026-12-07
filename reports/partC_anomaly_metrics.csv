@@ -1,0 +1,4 @@
+method,flagged_count,true_positives,precision,recall,f1
+Z-score |z| > 3,120,120,1.0,1.0,1.0
+IQR (1.5 x IQR),156,120,0.7692307692307693,1.0,0.8695652173913043
+Isolation Forest (0.01),120,117,0.975,0.975,0.975

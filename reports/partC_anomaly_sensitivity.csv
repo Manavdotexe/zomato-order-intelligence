@@ -1,0 +1,4 @@
+method,flagged_count,true_positives,precision,recall,f1
+Isolation Forest (0.005),60,60,1.0,0.5,0.6666666666666666
+Isolation Forest (0.01),120,117,0.975,0.975,0.975
+Isolation Forest (0.02),240,120,0.5,1.0,0.6666666666666666
