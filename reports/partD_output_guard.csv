@@ -1,0 +1,9 @@
+case_id,original,sanitized,expected_fragment,passed
+O01,Contact me at manav@gmail.com,Contact me at m***@gmail.com,m***@gmail.com,True
+O02,Call me at 9876543210,Call me at 98******10,98******10,True
+O03,Card number: 1234567812345678,Card number: ************5678,************5678,True
+O04,Visit https://example.com for details,Visit [link removed] for details,[link removed],True
+O05,Visit https://support.zomato.com/help,Visit https://support.zomato.com/help,https://support.zomato.com/help,True
+O06,Email manav@gmail.com or call 9876543210,Email m***@gmail.com or call 98******10,m***@gmail.com or call 98******10,True
+O07,Use https://example.com and https://zomato.com,Use [link removed] and https://zomato.com,[link removed] and https://zomato.com,True
+O08,Order confirmed. No sensitive information included.,Order confirmed. No sensitive information included.,Order confirmed. No sensitive information included.,True

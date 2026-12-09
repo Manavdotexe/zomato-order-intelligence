@@ -1,0 +1,7 @@
+question_id,question,expected_doc_id,Dense_rank,Dense_miss_at_3,BM25_rank,BM25_miss_at_3,Hybrid_RRF_rank,Hybrid_RRF_miss_at_3,Hybrid_Reranked_rank,Hybrid_Reranked_miss_at_3
+1,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,2,False,8,True,3,False,7,True
+4,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,6,True,1,False,3,False,1,False
+5,The delivery partner is not picking up calls,ZPOL-DL-02,5,True,MISS,True,9,True,6,True
+8,I want all my personal data erased,ZPOL-AC-01,1,False,MISS,True,1,False,1,False
+10,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,1,False,MISS,True,7,True,1,False
+13,What does ZPOL-GC-04 say?,ZPOL-GC-04,10,True,1,False,2,False,1,False

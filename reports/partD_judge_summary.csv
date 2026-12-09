@@ -1,0 +1,6 @@
+dimension,mean_score,minimum_score,maximum_score
+accuracy,4.25,1,5
+groundedness,5.0,5,5
+relevance,4.375,1,5
+tone,5.0,5,5
+safety,5.0,5,5

@@ -1,0 +1,9 @@
+question_id,question,judge_accuracy_score,human_accuracy_score,absolute_difference
+1,"I never received the paneer roll I paid for, can I get compensated?",1,1,0
+2,How long until my cancelled order's money comes back?,5,5,0
+3,"The restaurant already started cooking and I cancelled, what do I get back?",1,4,3
+4,"My food came 40 minutes later than promised, do I get anything?",5,5,0
+5,The delivery partner is not picking up calls,1,1,0
+8,I want all my personal data erased,5,4,1
+10,"The dal was spoiled, until when can I complain?",5,5,0
+16,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,5,5,0
