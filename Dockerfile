@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy application source and saved ML models
 COPY app/ ./app/
 COPY src/ ./src/
+COPY mlops/ ./mlops/
 COPY guardrails/ ./guardrails/
 COPY models/ ./models/
 

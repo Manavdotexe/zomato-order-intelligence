@@ -13,6 +13,10 @@ from sklearn.metrics import average_precision_score, mean_squared_error
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Ensure the project root is available for imports.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 EXPECTED_FEATURE_COUNTS = {
     "ETA": 29,
     "CANCELLATION": 34,

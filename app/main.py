@@ -25,7 +25,11 @@ from src.retrieval import (
 from guardrails.input_guard import inspect_input
 from guardrails.content_guard import inspect_content
 from guardrails.output_guard import sanitize_output
-
+from mlops.monitoring import (
+    record_request,
+    record_cancellation_flag,
+    get_metrics,
+)
 
 # =========================================================
 # PROJECT PATHS AND MODEL LOADING
@@ -127,6 +131,57 @@ app = FastAPI(
     ),
     version=MODEL_VERSION,
 )
+
+
+# =========================================================
+# PART E - API MONITORING
+# =========================================================
+
+PREDICTION_ENDPOINTS = {
+    "/predict/eta",
+    "/predict/cancel-risk",
+    "/predict/cancellation",
+}
+
+
+@app.middleware("http")
+async def monitor_prediction_requests(request, call_next):
+    """
+    Record request count, errors and latency for prediction endpoints.
+
+    Request bodies and personal data are never read or logged here.
+    """
+
+    if request.url.path not in PREDICTION_ENDPOINTS:
+        return await call_next(request)
+
+    started_at = time.perf_counter()
+
+    try:
+        response = await call_next(request)
+    except Exception:
+        latency_ms = (time.perf_counter() - started_at) * 1000
+
+        record_request(
+            status_code=500,
+            latency_ms=latency_ms,
+        )
+        raise
+
+    latency_ms = (time.perf_counter() - started_at) * 1000
+
+    record_request(
+        status_code=response.status_code,
+        latency_ms=latency_ms,
+    )
+
+    return response
+
+
+@app.get("/metrics")
+def monitoring_metrics():
+    """Expose an operational snapshot of prediction metrics."""
+    return get_metrics()
 
 
 # =========================================================
@@ -467,6 +522,9 @@ def predict_cancel_risk(order: OrderRequest):
     try:
         probability, flag = calculate_cancel_risk(order)
 
+        # Track the latest 100 cancellation-risk decisions.
+        record_cancellation_flag(flag)
+
         latency_ms = (
             time.perf_counter() - started_at
         ) * 1000
@@ -505,6 +563,9 @@ def predict_cancellation(order: OrderRequest):
 
     try:
         probability, flag = calculate_cancel_risk(order)
+
+        # Track the latest 100 cancellation-risk decisions.
+        record_cancellation_flag(flag)
 
         latency_ms = (
             time.perf_counter() - started_at

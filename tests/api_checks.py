@@ -30,11 +30,14 @@ TOLERANCE = 1e-6
 
 
 def check_close(name, api_value, offline_value):
-    difference = abs(float(api_value) - float(offline_value))
+    api_value = float(api_value)
+    offline_value = float(offline_value)
+
+    difference = abs(api_value - offline_value)
 
     passed = math.isclose(
-        float(api_value),
-        float(offline_value),
+        api_value,
+        offline_value,
         rel_tol=0,
         abs_tol=TOLERANCE,
     )

@@ -1,192 +1,122 @@
 # Zomato Order Intelligence Platform
 
-An end-to-end AI/ML capstone project focused on delivery-time prediction, cancellation-risk prediction, customer and restaurant intelligence, and an AI-powered customer support assistant.
+An end-to-end AI/ML capstone demonstrating predictive modelling, customer intelligence, policy-based support assistance, API deployment, monitoring, and responsible AI practices for a synthetic food-delivery platform.
 
-**Project duration:** 1 December 2026 – 20 December 2026
+**Project period:** 1–20 December 2026
+**Primary language:** Python 3.12
+**API framework:** FastAPI
+
+> **Dataset disclaimer:** All datasets and help-centre policies in this repository are synthetic. This project does not use actual Zomato customer records, operational data, or official Zomato policies.
+
+---
 
 ## 1. Project Overview
 
-The Zomato Order Intelligence Platform is designed to demonstrate how machine learning and data analytics can support food-delivery operations.
+The platform explores how machine learning and data analytics can support food-delivery operations.
 
-The project covers:
+| Part | Scope |
+|---|---|
+| Part A | Data cleaning, exploratory analysis, statistical testing and data enrichment |
+| Part B | Delivery-time regression, cancellation-risk classification and neural-network challenger |
+| Part C | Customer segmentation, anomaly detection and recommendation systems |
+| Part D | Support-ticket triage, policy retrieval, RAG guardrails and assistant evaluation |
+| Part E | FastAPI serving, Docker, release gates, monitoring, drift analysis and Responsible AI |
 
-- Delivery-time prediction using regression.
-- Order cancellation-risk prediction using classification.
-- Customer and restaurant segmentation.
-- Anomaly detection.
-- Recommendation systems.
-- Support ticket classification and prioritisation.
-- Retrieval-Augmented Generation (RAG) for policy-based customer support.
-- Model deployment, monitoring, and MLOps practices.
+### Main capabilities
 
-**Dataset disclaimer:** This project uses fictional, synthetically generated data for educational and demonstration purposes. It does not contain actual Zomato customer records, operational data, or official Zomato policies.
+- Predict delivery time in minutes.
+- Estimate order cancellation probability.
+- Segment customers using behavioural features.
+- Detect anomalous orders.
+- Recommend restaurants using collaborative filtering.
+- Classify support tickets into six categories.
+- Retrieve relevant synthetic help-centre policies using dense, BM25 and hybrid retrieval.
+- Apply input, content and output guardrails.
+- Serve predictions through REST API endpoints.
+- Record privacy-minimised prediction logs and monitor latency and errors.
+- Evaluate fairness and document human oversight.
 
-## 2. Project Structure
+---
+
+## 2. Architecture and Project Structure
 
 ```text
 zomato-order-intelligence/
 │
-├── app/                  # Application and API implementation
-├── data/                 # Synthetic datasets and processed data
-├── docs/                 # Project documentation
-├── experiments/          # Experiment configurations and results
-├── guardrails/           # AI assistant safety and validation
-├── logs/                 # Application and experiment logs
-├── mlops/                # Model monitoring and MLOps components
-├── models/               # Trained model artifacts
-├── prompts/              # AI assistant prompts
-├── reports/              # Data analysis and experiment reports
-├── scripts/              # Executable project scripts
-├── src/                  # Source code and reusable modules
-├── tests/                # Automated tests
+├── app/                 # FastAPI application
+├── data/                # Synthetic datasets and evaluation data
+├── docs/                # Project documentation
+├── experiments/         # Experiment tracking outputs
+├── guardrails/          # Input, content and output safety checks
+├── logs/                # Runtime prediction logs
+├── mlops/               # Monitoring, drift and fairness components
+├── models/              # Saved model pipelines and model weights
+├── prompts/             # Ticket triage, RAG and evaluation prompts
+├── reports/             # Part A–E reports and evaluation results
+├── scripts/             # Reproducible execution scripts
+├── src/                 # Reusable feature and retrieval modules
+├── tests/               # Automated tests
 │
+├── Dockerfile
+├── .dockerignore
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-## 3. Dataset Documentation
+### Important implementation modules
 
-All datasets are generated using `data/generate_data.py`.
-
-### 3.1 Orders Dataset — `orders.csv`
-
-The primary dataset contains order-level information used for data analysis and predictive modelling.
-
-| Column | Description |
+| Module | Responsibility |
 |---|---|
-| `order_id` | Unique identifier assigned to an order |
-| `customer_id` | Identifier of the customer who placed the order |
-| `restaurant_id` | Identifier of the restaurant fulfilling the order |
-| `order_ts` | Date and time when the order was placed |
-| `city` | City associated with the order |
-| `items` | Number of items in the order |
-| `order_value_inr` | Total order value in Indian rupees |
-| `distance_km` | Delivery distance in kilometres |
-| `prep_time_min` | Restaurant food preparation time in minutes |
-| `rider_load` | Rider workload indicator |
-| `weather` | Weather condition associated with the order |
-| `payment_mode` | Payment method used for the order |
-| `promo_used` | Indicates whether a promotional offer was used |
-| `delivery_time_min` | Delivery duration in minutes |
-| `cancelled` | Indicates whether the order was cancelled |
-| `refund_issued` | Indicates whether a refund was issued |
+| `src/features.py` | Shared feature engineering for saved prediction pipelines |
+| `src/retrieval.py` | Dense, BM25, hybrid and reranking retrieval |
+| `app/main.py` | API routes and serving logic |
+| `guardrails/input_guard.py` | Prompt-injection checks |
+| `guardrails/content_guard.py` | Harmful-content handling |
+| `guardrails/output_guard.py` | Personal-data masking and link filtering |
+| `mlops/monitoring.py` | Prediction counters, cancellation flag gauge and latency distribution |
+| `mlops/detect_data_drift.py` | Offline input-distribution drift analysis |
+| `scripts/release_gates.py` | Data, model and output release checks |
 
-### 3.2 Other Generated Datasets
+---
 
-| File | Description |
+## 3. Dataset
+
+All datasets are generated by:
+
+`data/generate_data.py`
+
+The generated data includes:
+
+| File | Purpose |
 |---|---|
-| `restaurants.csv` | Restaurant-level reference information |
-| `customers.csv` | Customer-level reference information |
-| `interactions.csv` | Customer-item interaction data for recommendation experiments |
-| `tickets.csv` | Synthetic customer support ticket records |
-| `help_center.json` | Synthetic help-centre and policy documents for the support assistant |
-| `golden_set.json` | Evaluation questions and expected answers for RAG evaluation |
-| `anomaly_truth.csv` | Ground-truth labels for anomaly detection evaluation |
+| `orders.csv` | Main order-level dataset |
+| `customers.csv` | Customer-level behavioural data |
+| `restaurants.csv` | Restaurant reference information |
+| `interactions.csv` | Customer-restaurant interaction ratings |
+| `tickets.csv` | Synthetic support tickets |
+| `help_center.json` | Synthetic policy and help-centre documents |
+| `golden_set.json` | Questions with expected policy-document IDs |
+| `anomaly_truth.csv` | Ground-truth anomaly labels |
+| `oos_questions.json` | Out-of-scope support questions |
 
-### 3.3 Processed Datasets
+The order dataset contains order identifiers, customer and restaurant references, timestamps, city, item count, order value, delivery distance, preparation time, rider load, weather, payment mode, promotion usage, delivery duration, cancellation status and refund status.
 
-| File | Description |
-|---|---|
-| `train.csv` | Training split produced after data cleaning |
-| `test.csv` | Held-out testing split produced after data cleaning |
-| `train_imputed.csv` | Training data after missing-value imputation and outlier flagging |
-| `test_imputed.csv` | Testing data after applying training-derived imputation and outlier boundaries |
-| `train_enriched.csv` | Training data merged with restaurant and customer information |
-| `test_enriched.csv` | Testing data merged with restaurant and customer information |
+The data generator creates 12,000 unique orders, with additional duplicate and invalid records for data-quality exercises.
 
-## 4. Part A — Data Foundation and Statistical Audit
+---
 
-Part A establishes the data foundation for subsequent modelling tasks.
+## 4. Environment Setup
 
-### 4.1 Data Cleaning
-
-The cleaning pipeline performs the following operations:
-
-1. Removes exact duplicate records.
-2. Standardises string values, city names, and missing weather labels.
-3. Corrects currency and timestamp data types.
-4. Removes impossible records, including orders with zero items and observed non-positive delivery distances.
-
-The cleaning audit is automatically generated at:
-
-`reports/partA_data_audit.md`
-
-### 4.2 Train-Test Split
-
-The cleaned dataset is divided into:
-
-- Training set: 80%
-- Testing set: 20%
-
-The split uses stratification on the `cancelled` target column.
-
-Random state: `42`
-
-### 4.3 Missing-Value Imputation
-
-Missing values are handled using training-set statistics only.
-
-- Numeric columns: Median imputation.
-- Weather: Mode imputation.
-
-The same training-derived values are applied to the testing dataset to prevent data leakage.
-
-### 4.4 Outlier Detection
-
-The Interquartile Range (IQR) method is used to identify order-value outliers.
-
-Outlier boundaries are calculated using the training dataset and applied to both training and testing datasets.
-
-Outliers are flagged rather than removed.
-
-### 4.5 Data Enrichment
-
-Training and testing datasets are separately merged with restaurant and customer reference tables.
-
-Merge validation ensures that records are matched without introducing missing values or changing the number of orders.
-
-### 4.6 Exploratory Data Analysis
-
-EDA includes:
-
-- Distribution and skewness analysis.
-- Log transformations.
-- Correlation analysis.
-- Data quality assessment across accuracy, completeness, consistency, and timeliness.
-
-Report: `reports/partA_eda.md`
-
-### 4.7 Statistical Hypothesis Testing
-
-The following statistical tests are performed:
-
-- Shapiro-Wilk test for normality.
-- Mann-Whitney U test for weather-based delivery-time comparison.
-- Kruskal-Wallis test for city-based delivery-time comparison.
-- Chi-square test for payment-mode and cancellation association.
-- 95% confidence interval estimation for mean delivery time.
-
-Report: `reports/partA_hypothesis_tests.md`
-
-### 4.8 Aggregation
-
-Pandas and NumPy are used to calculate city-wise and weather-wise delivery metrics.
-
-The outputs are stored in:
-
-- `reports/partA_city_weather_aggregation.csv`
-- `reports/partA_city_late_deliveries.csv`
-- `reports/partA_numpy_mean_matrix.csv`
-
-## 5. Environment Setup
-
-### Prerequisites
+### Requirements
 
 - Python 3.12
 - Git
-- Visual Studio Code or another Python-compatible editor
+- Docker Desktop (for container verification)
+- Windows, Linux or macOS
+- Internet access for initial dependency and embedding-model downloads
 
-### Create and activate the virtual environment
+### Create the virtual environment
 
 Windows PowerShell:
 
@@ -195,82 +125,492 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Install core dependencies
+### Install dependencies
+
+Run from the repository root:
 
 ```powershell
-python -m pip install numpy pandas scipy scikit-learn joblib tabulate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Additional dependencies will be installed as required by individual project components.
+The requirements file pins package versions. PyTorch is installed using its CPU package index to avoid unnecessary CUDA dependencies.
 
-## 6. Running Part A
-
-Run commands from the project root directory.
-
-Set the Python module path:
+### Configure the Python module path
 
 ```powershell
 $env:PYTHONPATH = "."
 ```
 
-Generate synthetic data:
+Run the project commands below from the repository root.
+
+---
+
+## 5. Reproduction Guide
+
+The following commands describe the execution sequence for the project. Some scripts depend on outputs created by earlier stages. Model downloads and data generation may take additional time.
+
+### 5.1 Part A — Data Foundation
 
 ```powershell
 python data/generate_data.py
 ```
 
-Run the cleaning and preprocessing pipeline:
+Result: Generates the synthetic order, customer, restaurant, interaction, ticket and policy datasets.
 
 ```powershell
 python scripts/partA_cleaning.py
 ```
 
-Run the data merging pipeline:
+Result: Removes duplicate and impossible records, standardises values and creates the cleaned train/test split.
 
 ```powershell
 python scripts/partA_merge.py
 ```
 
-Run aggregation:
+Result: Enriches training and testing data with restaurant and customer information.
 
 ```powershell
 python scripts/partA_aggregation.py
 ```
 
-Run exploratory data analysis:
+Result: Produces city-wise and weather-wise aggregation outputs.
 
 ```powershell
 python scripts/partA_eda.py
 ```
 
-Run statistical hypothesis tests:
+Result: Generates exploratory data analysis findings.
 
 ```powershell
 python scripts/partA_hypothesis_tests.py
 ```
 
-## 7. Reproducibility
+Result: Runs statistical tests and records the corresponding report.
 
-The project uses a fixed random state for the train-test split to support reproducibility.
+Primary reports:
+- `reports/partA_data_audit.md`
+- `reports/partA_eda.md`
+- `reports/partA_hypothesis_tests.md`
 
-Training-derived preprocessing statistics are applied consistently to testing data.
+### 5.2 Part B — Predictive Modelling
 
-The project uses synthetic data generation so that experiments can be reproduced without access to private production datasets.
+Run the ETA experiments:
 
-## 8. Project Status
+```powershell
+python scripts/partB_eta_baseline.py
+python scripts/partB_eta_linear_knn.py
+python scripts/partB_eta_regularization.py
+python scripts/partB_eta_lasso_validation.py
+python scripts/partB_eta_random_forest.py
+python scripts/partB_eta_xgboost.py
+python scripts/partB_eta_tuning.py
+python scripts/partB_eta_final_evaluation.py
+```
 
-The project is being developed in stages as part of the AI/ML capstone.
+Result: Evaluates ETA baselines, linear and distance-based models, regularisation, tree models, tuning and final test performance.
 
-| Part | Scope |
-|---|---|
-| Part A | Data foundation and statistical audit |
-| Part B | Predictive modelling |
-| Part C | Customer and restaurant intelligence |
-| Part D | AI-powered support assistant |
-| Part E | Deployment, monitoring, and MLOps |
+Run cancellation-risk experiments:
 
-Further implementation details, evaluation metrics, and experiment results will be documented as each stage is completed.
+```powershell
+python scripts/partB_cancel_leakage.py
+python scripts/partB_cancel_diagnostics.py
+python scripts/partB_cancel_logistic.py
+python scripts/partB_cancel_cross_validation.py
+python scripts/partB_cancel_decision_tree.py
+python scripts/partB_cancel_threshold.py
+python scripts/partB_cancel_shap.py
+python scripts/partB_cancel_save_pipeline.py
+```
+
+Result: Evaluates cancellation models, class imbalance, decision thresholds, interpretability and the saved prediction pipeline.
+
+Run the neural-network challenger:
+
+```powershell
+python scripts/partB_neural_challenger.py
+```
+
+Result: Trains and evaluates a PyTorch cancellation-risk challenger.
+
+Generate the experiment log and verify the ETA artifact:
+
+```powershell
+python scripts/build_experiment_log.py
+python scripts/verify_eta_artifact.py
+```
+
+Result: Produces experiment-tracking records and checks the saved ETA pipeline.
+
+Primary reports:
+- `reports/partB_eta_model.md`
+- `reports/partB_cancel_risk.md`
+- `reports/partB_neural_challenger.md`
+
+### 5.3 Part C — Customer and Restaurant Intelligence
+
+```powershell
+python scripts/partC_segmentation.py
+python scripts/partC_profiles.py
+python scripts/partC_anomaly.py
+python scripts/partC_recommender.py
+```
+
+Result: Produces customer segments, segment profiles, anomaly evaluation and recommendation results.
+
+Primary report:
+
+`reports/partC_customer_intelligence.md`
+
+### 5.4 Part D — Support Assistant
+
+Build the persistent retrieval index:
+
+```powershell
+python scripts/partD_build_index.py
+```
+
+Result: Builds the ChromaDB policy-document collection.
+
+Run ticket triage:
+
+```powershell
+python scripts/partD_triage.py
+```
+
+Result: Evaluates zero-shot and few-shot support ticket classification.
+
+Run retrieval and answer evaluation:
+
+```powershell
+python scripts/partD_retrieval_eval.py
+python scripts/partD_grounded_answers.py
+```
+
+Result: Evaluates dense, BM25, hybrid and reranked retrieval, followed by grounded-answer and refusal behaviour.
+
+Run guardrail evaluations:
+
+```powershell
+python scripts/partD_content_guard_eval.py
+python scripts/partD_output_guard_eval.py
+```
+
+Result: Evaluates harmful-content handling and output filtering.
+
+Run assistant evaluation:
+
+```powershell
+python scripts/partD_judge_eval.py
+```
+
+Result: Produces judge scores and the human-versus-judge comparison.
+
+Primary report:
+
+`reports/partD_final_report.md`
+
+### 5.5 Part E — Serving and MLOps
+
+Run release gates:
+
+```powershell
+python scripts/release_gates.py
+```
+
+Result: Evaluates data-quality, model-quality and prediction-output gates. The deliberate failure case is run separately:
+
+```powershell
+python scripts/release_gates.py --simulate-failure
+```
+
+Result: Simulates an invalid ETA output and exits with a non-zero status when the output gate fails.
+
+Run monitoring verification:
+
+```powershell
+python -m scripts.partE_monitoring_test
+```
+
+Result: Sends 200 simulated requests through the FastAPI test client and records latency, request metrics and sample prediction logs.
+
+Run the offline drift analysis:
+
+```powershell
+python -m mlops.detect_data_drift
+```
+
+Result: Compares reference training data with the held-out test data and generates drift metrics and a report. This is an offline comparison, not a live production traffic monitor.
+
+Primary reports:
+- `reports/partE_release_gates.md`
+- `reports/partE_monitoring_verification.md`
+- `reports/partE_drift_report.md`
+- `reports/partE_fairness_audit.md`
+- `reports/partE_eta_model_card.md`
+- `reports/partE_cancellation_model_card.md`
+- `reports/partE_mlp_challenger_card.md`
+- `reports/partE_model_decision_records.md`
+- `reports/partE_risk_register_and_oversight.md`
 
 ---
 
-**Note:** This is an educational capstone project. All datasets and policy documents are synthetic and must not be interpreted as official Zomato information.
+## 6. Model Results
+
+The following are the recorded evaluation results from the current synthetic-data experiment.
+
+### ETA prediction
+
+| Metric | Result |
+|---|---:|
+| Model | Lasso regression |
+| Test RMSE | 6.1114 minutes |
+| Test MAE | 4.6534 minutes |
+| Test R² | 0.8283 |
+| Mean baseline RMSE | 14.7496 minutes |
+| RMSE improvement | 58.57% |
+
+### Cancellation-risk prediction
+
+| Metric | Result |
+|---|---:|
+| Model | XGBoost classifier |
+| Test PR-AUC | 0.2178 |
+| Precision | 0.2000 |
+| Recall | 0.4076 |
+| F1 | 0.2683 |
+| Selected threshold | 0.61 |
+
+The threshold was selected using five-fold stratified out-of-fold training predictions and assumed false-negative and false-positive costs.
+
+### Neural challenger
+
+The MLP was evaluated as an experimental challenger. It achieved test PR-AUC 0.2097, recall 0.4777, precision 0.1803 and F1 0.2618 at the shared threshold. XGBoost remains the selected cancellation model based on its higher PR-AUC, precision and F1.
+
+### Customer intelligence
+
+The project includes:
+- K-means customer segmentation.
+- PCA-based segment visualisation and analysis.
+- Statistical anomaly detection and Isolation Forest.
+- Item-based collaborative filtering.
+
+See `reports/partC_customer_intelligence.md` for detailed results.
+
+### Support retrieval
+
+The support assistant compares dense retrieval, BM25, Reciprocal Rank Fusion and cross-encoder reranking.
+
+The current implementation uses retrieved policy text rather than a live generative LLM. Its results should be interpreted as policy retrieval and grounded-response evaluation, not proof of a fully generative production chatbot.
+
+---
+
+## 7. Running the API Locally
+
+The saved model artifacts and support retrieval resources must be available before running the application.
+
+Build the ChromaDB index if it is not present:
+
+```powershell
+python scripts/partD_build_index.py
+```
+
+Start the API:
+
+```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open the interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Welcome message and API version |
+| GET | `/health` | Health status |
+| GET | `/info` | Model and retrieval information |
+| POST | `/predict/eta` | Delivery-time prediction |
+| POST | `/predict/cancel-risk` | Cancellation-risk prediction |
+| POST | `/predict/cancellation` | Legacy cancellation endpoint |
+| POST | `/support/ask` | Policy-based support assistant |
+| GET | `/metrics` | Runtime monitoring metrics |
+
+The API uses the saved preprocessing and model pipelines. The shared feature-engineering function is embedded in the model pipelines to keep training and serving transformations consistent.
+
+### Example health check
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### Example ETA request
+
+```powershell
+$body = @{
+    restaurant_id = 1001
+    order_ts = "2026-12-10T19:30:00"
+    city = "Mumbai"
+    items = 2
+    order_value_inr = 450
+    distance_km = 3.5
+    weather = "clear"
+    payment_mode = "UPI"
+    promo_used = 0
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+    -Uri http://127.0.0.1:8000/predict/eta `
+    -ContentType "application/json" `
+    -Body $body
+```
+
+### Example cancellation-risk request
+
+Use the same request body:
+
+```powershell
+Invoke-RestMethod -Method Post `
+    -Uri http://127.0.0.1:8000/predict/cancel-risk `
+    -ContentType "application/json" `
+    -Body $body
+```
+
+---
+
+## 8. Docker Deployment
+
+The project includes a Dockerfile and pinned requirements for containerised execution.
+
+Build the image:
+
+```powershell
+docker build -t zomato-order-intelligence:1.0.0 .
+```
+
+Run the container:
+
+```powershell
+docker run --name zomato-order-intelligence-api -p 8000:8000 zomato-order-intelligence:1.0.0
+```
+
+Verify the health endpoint in another terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:8000/health
+```
+
+The image includes the application, model artifacts and the ChromaDB store used by the support endpoint. Initial model and dependency downloads may require internet access during setup or image build, depending on the available local cache.
+
+---
+
+## 9. Testing and Verification
+
+Run the automated test suite:
+
+```powershell
+pytest -q
+```
+
+Result: Executes the project's unit and integration tests.
+
+Run the API verification script when available:
+
+```powershell
+python tests/api_checks.py
+```
+
+Result: Checks endpoint responses, request validation, API/offline prediction equivalence and support-input refusal.
+
+The release-gate and monitoring scripts provide additional verification of model outputs and service behaviour.
+
+---
+
+## 10. Monitoring, Privacy and Responsible AI
+
+### Monitoring
+
+Prediction requests are recorded in JSON Lines format at:
+
+`logs/predictions.jsonl`
+
+The log schema includes:
+- UTC timestamp.
+- Model version.
+- Endpoint.
+- Prediction.
+- Confidence.
+- Latency in milliseconds.
+
+Raw request bodies and customer/order identifiers are not written to prediction logs.
+
+Runtime monitoring tracks request counts, errors, the share of recent cancellation predictions flagged, and latency distribution.
+
+### Drift analysis
+
+The drift workflow compares a reference dataset with a comparison dataset using statistical distribution measures. The current script is an offline evaluation workflow and should not be interpreted as continuous production monitoring.
+
+### Responsible AI
+
+The project documents:
+- City-level fairness metrics and limitations.
+- Data-field privacy classification.
+- Model cards and model-selection decisions.
+- Risk register and human-oversight recommendations.
+- Limits of synthetic data and the need for real-world validation.
+
+Cancellation-risk predictions are decision-support signals. They must not independently trigger order cancellation, refund denial, customer restrictions or rider penalties.
+
+---
+
+## 11. Reproducibility and Implementation Choices
+
+| Component | Implementation |
+|---|---|
+| Dataset | Locally generated synthetic data |
+| ETA model | Scikit-learn Lasso regression pipeline |
+| Cancellation model | XGBoost classifier pipeline |
+| Neural challenger | PyTorch MLP |
+| Feature engineering | Shared `build_features` function |
+| Dense embeddings | Sentence Transformers MiniLM |
+| Vector database | Persistent ChromaDB |
+| Keyword retrieval | BM25 |
+| Hybrid retrieval | Reciprocal Rank Fusion |
+| Reranking | Local cross-encoder |
+| Generative LLM | Not enabled; grounded answer stub returns retrieved policy text |
+| API | FastAPI and Uvicorn |
+| Monitoring | Local JSONL logs and in-process metrics |
+| Containerisation | Docker |
+| Drift evaluation | Offline train/test comparison |
+
+The embedding and reranking models run locally after their initial downloads. The support assistant does not depend on a paid hosted generative LLM API.
+
+---
+
+## 12. Limitations
+
+- The dataset is synthetic and cannot establish real-world operational performance.
+- The support policies are fictional and are not official Zomato policies.
+- The support implementation retrieves policy text and does not use a live generative LLM.
+- City-level fairness comparisons are limited by synthetic data and the absence of protected demographic attributes.
+- Offline drift results do not establish how the service will behave under live production traffic.
+- Model thresholds and assumed business costs require validation with real operational stakeholders before deployment.
+- Human oversight is required for consequential operational decisions.
+
+---
+
+## 13. Project Status
+
+The repository contains implementation and evaluation work across Parts A–E. See the `reports/` directory for detailed metrics, experiment results, verification evidence and limitations.
+
+This project is an educational AI/ML capstone and is not presented as an official Zomato product or production-ready decision system.
