@@ -5,7 +5,7 @@
 
 Evaluate whether ETA prediction and cancellation-risk classification performance differs across five city groups: Bengaluru, Delhi, Hyderabad, Mumbai and Pune.
 
-The evaluation uses the held-out test dataset and the saved models. The cancellation model uses the previously selected global threshold of 0.61.
+The evaluation uses the held-out test dataset and the saved models. The cancellation model uses the previously selected global threshold of 0.58.
 
 The audit evaluates:
 - ETA prediction error across cities.
@@ -39,23 +39,23 @@ Pune has the highest observed MAE, while Hyderabad has the lowest. The overall t
 
 ## 4. Cancellation-risk classification performance
 
-The cancellation threshold is 0.61.
+The cancellation threshold is 0.58.
 
 | City | Precision | Recall (TPR) | F1 | PR-AUC |
 |---|---:|---:|---:|---:|
-| Bengaluru | 0.1304 | 0.2727 | 0.1765 | 0.1265 |
-| Delhi | 0.2353 | 0.4800 | 0.3158 | 0.3054 |
-| Hyderabad | 0.2593 | 0.4828 | 0.3373 | 0.1939 |
-| Mumbai | 0.1647 | 0.4828 | 0.2456 | 0.2846 |
-| Pune | 0.2459 | 0.3659 | 0.2941 | 0.3164 |
+| Bengaluru | 0.1446 | 0.3636 | 0.2069 | 0.1265 |
+| Delhi | 0.2258 | 0.5600 | 0.3218 | 0.3054 |
+| Hyderabad | 0.2419 | 0.5172 | 0.3297 | 0.1939 |
+| Mumbai | 0.1442 | 0.5172 | 0.2256 | 0.2846 |
+| Pune | 0.2388 | 0.3902 | 0.2963 | 0.3164 |
 
-Overall test precision is 0.2000 and recall is 0.4076.
+Overall test precision is 0.1905 and recall is 0.4586.
 
-Bengaluru has the lowest observed recall and F1. Mumbai has relatively low precision despite higher recall. These results indicate differences in model behaviour across city groups.
+Bengaluru has the lowest observed recall and F1. Mumbai has the lowest precision despite moderate recall. These results indicate differences in model behaviour across city groups.
 
 ## 5. City-wise fairness metrics
 
-The following metrics were calculated using the global cancellation threshold of 0.61.
+The following metrics were calculated using the global cancellation threshold of 0.58.
 
 - **Selection rate:** Fraction of orders predicted as cancellations.
 - **True-positive rate (TPR):** Fraction of actual cancellations correctly identified.
@@ -64,19 +64,19 @@ The following metrics were calculated using the global cancellation threshold of
 
 | City | Orders | Selection Rate | TPR | FPR | Precision |
 |---|---:|---:|---:|---:|---:|
-| Bengaluru | 518 | 0.1332 | 0.2727 | 0.1237 | 0.1304 |
-| Delhi | 450 | 0.1133 | 0.4800 | 0.0918 | 0.2353 |
-| Hyderabad | 426 | 0.1268 | 0.4828 | 0.1008 | 0.2593 |
-| Mumbai | 525 | 0.1619 | 0.4828 | 0.1431 | 0.1647 |
-| Pune | 473 | 0.1290 | 0.3659 | 0.1065 | 0.2459 |
+| Bengaluru | 518 | 0.1602 | 0.3636 | 0.1464 | 0.1446 |
+| Delhi | 450 | 0.1378 | 0.5600 | 0.1129 | 0.2258 |
+| Hyderabad | 426 | 0.1455 | 0.5172 | 0.1184 | 0.2419 |
+| Mumbai | 525 | 0.1981 | 0.5172 | 0.1794 | 0.1442 |
+| Pune | 473 | 0.1416 | 0.3902 | 0.1181 | 0.2388 |
 
 ### 5.1 Aggregate fairness measures
 
 | Measure | Result | Interpretation |
 |---|---:|---|
-| Demographic Parity Difference (DPD) | 0.0486 | Maximum selection-rate gap across cities |
-| Equal Opportunity Difference (EOD) | 0.2100 | Maximum TPR gap across cities |
-| Selection Ratio | 0.7000 | Lowest selection rate divided by highest |
+| Demographic Parity Difference (DPD) | 0.0603 | Maximum selection-rate gap across cities |
+| Equal Opportunity Difference (EOD) | 0.1964 | Maximum TPR gap across cities |
+| Selection Ratio | 0.6955 | Lowest selection rate divided by highest |
 
 **Selection ratio assessment: FLAGGED (below 0.80).**
 
@@ -86,9 +86,9 @@ The measures are calculated as follows:
 - EOD = Maximum city TPR − Minimum city TPR.
 - Selection ratio = Minimum city selection rate / Maximum city selection rate.
 
-The selection ratio is approximately 0.70, below the 0.80 screening threshold. This indicates that the lowest city selection rate is approximately 70% of the highest city selection rate.
+The selection ratio is 0.6955, below the 0.80 screening threshold. This indicates that the lowest city selection rate is approximately 69.6% of the highest city selection rate.
 
-The DPD is 0.0486, indicating a selection-rate difference of approximately 4.86 percentage points. The EOD is 0.2100, indicating a maximum difference of 21 percentage points in true-positive rates.
+The DPD is 0.0603, indicating a selection-rate difference of approximately 6.03 percentage points. The EOD is 0.1964, indicating a maximum difference of 19.64 percentage points in true-positive rates.
 
 These measures identify differences that warrant investigation. They do not independently establish discrimination or prove that the model treats any group unfairly.
 
@@ -99,11 +99,11 @@ False-positive cost: INR 15
 
 | City | Cost per 1,000 orders (INR) |
 |---|---:|
-| Bengaluru | 7297.30 |
-| Delhi | 4766.67 |
-| Hyderabad | 5633.80 |
-| Mumbai | 5457.14 |
-| Pune | 8054.97 |
+| Bengaluru | 6920.85 |
+| Delhi | 4533.33 |
+| Hyderabad | 5598.59 |
+| Mumbai | 5742.86 |
+| Pune | 7959.83 |
 
 Pune has the highest estimated cost per 1,000 orders, followed by Bengaluru. These are estimates based on the specified cost assumptions, not actual operational losses.
 
@@ -125,31 +125,31 @@ A percentile bootstrap with 2,000 resamples per city and random seed 42 was used
 
 | City | Estimate | 95% CI |
 |---|---:|---:|
-| Bengaluru | 0.130 | 0.056–0.216 |
-| Delhi | 0.235 | 0.127–0.360 |
-| Hyderabad | 0.259 | 0.150–0.383 |
-| Mumbai | 0.165 | 0.089–0.245 |
-| Pune | 0.246 | 0.141–0.361 |
+| Bengaluru | 0.145 | 0.074–0.225 |
+| Delhi | 0.226 | 0.127–0.339 |
+| Hyderabad | 0.242 | 0.143–0.351 |
+| Mumbai | 0.144 | 0.080–0.212 |
+| Pune | 0.239 | 0.140–0.348 |
 
 ### Cancellation recall
 
 | City | Estimate | 95% CI |
 |---|---:|---:|
-| Bengaluru | 0.273 | 0.121–0.438 |
-| Delhi | 0.480 | 0.286–0.680 |
-| Hyderabad | 0.483 | 0.303–0.667 |
-| Mumbai | 0.483 | 0.292–0.677 |
-| Pune | 0.366 | 0.222–0.512 |
+| Bengaluru | 0.364 | 0.200–0.543 |
+| Delhi | 0.560 | 0.364–0.750 |
+| Hyderabad | 0.517 | 0.333–0.708 |
+| Mumbai | 0.517 | 0.333–0.704 |
+| Pune | 0.390 | 0.244–0.543 |
 
 ### Cancellation F1
 
 | City | Estimate | 95% CI |
 |---|---:|---:|
-| Bengaluru | 0.176 | 0.076–0.277 |
-| Delhi | 0.316 | 0.182–0.452 |
-| Hyderabad | 0.337 | 0.205–0.466 |
-| Mumbai | 0.246 | 0.139–0.350 |
-| Pune | 0.294 | 0.175–0.408 |
+| Bengaluru | 0.207 | 0.109–0.306 |
+| Delhi | 0.322 | 0.194–0.447 |
+| Hyderabad | 0.330 | 0.205–0.452 |
+| Mumbai | 0.226 | 0.129–0.319 |
+| Pune | 0.296 | 0.182–0.404 |
 
 ## 8. Responsible AI findings
 
@@ -157,8 +157,8 @@ A percentile bootstrap with 2,000 resamples per city and random seed 42 was used
 2. Cancellation classification metrics vary more substantially across cities.
 3. Bengaluru has the weakest observed cancellation recall and F1.
 4. Mumbai has the highest cancellation selection rate and false-positive rate.
-5. The selection ratio is 0.70, below the 0.80 screening threshold. This warrants further investigation.
-6. The equal opportunity difference is 0.2100, showing a noticeable gap in cancellation detection rates across cities.
+5. The selection ratio is 0.6955, below the 0.80 screening threshold. This warrants further investigation.
+6. The equal opportunity difference is 0.1964, showing a noticeable gap in cancellation detection rates across cities.
 7. Confidence intervals are relatively wide for cancellation metrics, reflecting limited positive examples in each city.
 8. A single global threshold produces different precision-recall trade-offs across city groups.
 9. These observations indicate potential disparities requiring investigation, not proof of discrimination.
@@ -190,7 +190,7 @@ A percentile bootstrap with 2,000 resamples per city and random seed 42 was used
 
 The ETA model shows relatively consistent performance across the evaluated cities, while cancellation-risk classification has more noticeable city-level variation.
 
-The aggregate fairness audit reports a demographic parity difference of 0.0486, equal opportunity difference of 0.2100 and selection ratio of 0.70. The selection ratio triggers the 0.80 screening flag and indicates a need for further investigation.
+The aggregate fairness audit reports a demographic parity difference of 0.0603, equal opportunity difference of 0.1964 and selection ratio of 0.6955. The selection ratio triggers the 0.80 screening flag and indicates a need for further investigation.
 
 Bengaluru's lower observed cancellation recall, Mumbai's higher false-positive rate, and Pune's higher ETA error and estimated business cost warrant attention.
 

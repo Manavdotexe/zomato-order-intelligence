@@ -15,7 +15,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from xgboost import XGBClassifier
 
-from src.preprocessing import create_eta_preprocessing_pipeline
+from src.preprocessing import create_tree_preprocessing_pipeline
 
 
 TRAIN_PATH = "data/train.csv"
@@ -63,7 +63,7 @@ def calculate_cost(y_true, probabilities, threshold):
 
 
 def make_xgb_pipeline(freq_counts, scale_pos_weight):
-    preprocessing = create_eta_preprocessing_pipeline(freq_counts)
+    preprocessing = create_tree_preprocessing_pipeline(freq_counts)
 
     return Pipeline(
         steps=[

@@ -26,26 +26,26 @@
 | Metric | XGBoost | MLP |
 |---|---:|---:|
 | PR-AUC | 0.2178 | 0.2097 |
-| Precision | 0.2000 | 0.1803 |
-| Recall | 0.4076 | 0.4777 |
-| F1 | 0.2683 | 0.2618 |
-| Estimated cost per 1,000 | ₹6,270.90 | ₹6,252.09 |
+| Precision | 0.1905 | 0.1653 |
+| Recall | 0.4586 | 0.5287 |
+| F1 | 0.2692 | 0.2519 |
+| Estimated cost per 1,000 | ₹6,183.11 | ₹6,339.88 |
 
-**Rationale:** XGBoost has higher PR-AUC, precision and F1 on the held-out test set. The MLP has higher recall and a slightly lower estimated cost, but the cost difference is only ₹18.81 per 1,000 predictions under the assumed cost settings. The evidence does not establish a compelling reason to replace XGBoost.
+**Rationale:** XGBoost has higher PR-AUC, precision, F1, and lower estimated cost (by ₹156.77 per 1,000 predictions under the assumed cost settings) on the held-out test set. The MLP has higher recall, but its higher false-positive volume increases operating cost. The evidence does not establish a reason to replace XGBoost.
 
 **Limitations:** Cancellation is a minority class. Precision is low, and predictions should not be treated as certainty that an order will cancel. Evaluation uses synthetic data.
 
 **Review trigger:** Reassess if cancellation prevalence, model performance, or the business costs of false positives and false negatives change.
 
-## 3. Cancellation Threshold — 0.61
+## 3. Cancellation Threshold — 0.58
 
-**Decision:** Use a probability threshold of 0.61 for the current cancellation-risk classification.
+**Decision:** Use a probability threshold of 0.58 for the current cancellation-risk classification.
 
 **Evidence:**
-- Selected using five-fold stratified out-of-fold training predictions.
+- Selected using five-fold stratified out-of-fold training predictions from the canonical 34-feature XGBoost pipeline.
 - Assumed false-negative cost: ₹120.
 - Assumed false-positive cost: ₹15.
-- Estimated out-of-fold cost: ₹6,230.14 per 1,000 predictions.
+- Estimated out-of-fold cost: ₹6,200.36 per 1,000 predictions.
 
 **Rationale:** The threshold was selected using an explicit cost-sensitive procedure rather than defaulting to 0.50. The threshold reflects the stated relative costs of missed cancellations and unnecessary risk flags.
 

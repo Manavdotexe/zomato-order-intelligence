@@ -127,6 +127,8 @@ XGBoost was selected for business-oriented threshold evaluation and SHAP analysi
 
 The selection does not mean XGBoost achieved the highest mean PR-AUC.
 
+**Benchmark note:** `scripts/partB_cancel_cross_validation.py` intentionally uses the shared 29-feature (`drop="first"`) preprocessing pipeline uniformly across all five models so linear and tree-based models are compared under an identical feature representation. By contrast, the final Stage 2 XGBoost pipeline, cost-sensitive threshold selection (`scripts/partB_cancel_threshold.py`), and SHAP explanations use the canonical 34-feature full one-hot tree pipeline (`create_tree_preprocessing_pipeline`).
+
 **Cross-validation limitation:** Restaurant frequency counts were computed once from the complete training partition before cross-validation. This means validation-fold feature values use unsupervised frequency information from those folds. No target labels were used to compute these frequencies, but the feature construction is not fully fold-isolated.
 
 ## 6. Decision Tree and Pruning
@@ -170,41 +172,41 @@ Cost per 1,000 orders is:
 
 `Cost per 1000 = Total cost / number of orders * 1000`
 
-Out-of-fold probabilities were generated using five-fold stratified cross-validation on the training data.
+Out-of-fold probabilities were generated using five-fold stratified cross-validation on the training data with the canonical 34-feature full one-hot XGBoost pipeline (`create_tree_preprocessing_pipeline`), matching the saved `models/cancel_pipeline.joblib` artifact.
 
 Threshold candidates ranged from 0.05 to 0.95 in increments of 0.01.
 
 The minimum estimated training out-of-fold cost occurred at:
 
-**Selected threshold: 0.61**
+**Selected threshold: 0.58**
 
 Training out-of-fold results at this threshold:
 
 | Metric | Result |
 |---|---:|
-| Precision | 0.2100 |
-| Recall | 0.3898 |
-| F1 | 0.2729 |
-| Cost per 1,000 orders | ₹6,230.14 |
+| Precision | 0.1995 |
+| Recall | 0.4217 |
+| F1 | 0.2709 |
+| Cost per 1,000 orders | ₹6,200.36 |
 
 The selected threshold was determined using training out-of-fold predictions, not test-set optimisation.
 
 ### Test-set comparison
 
-| Metric | Threshold 0.50 | Threshold 0.61 |
+| Metric | Threshold 0.50 | Threshold 0.58 |
 |---|---:|---:|
-| TN | 1,817 | 1,970 |
-| FP | 418 | 265 |
-| FN | 71 | 88 |
-| TP | 86 | 69 |
-| Precision | 0.1706 | 0.2066 |
-| Recall | 0.5478 | 0.4395 |
-| F1 | 0.2602 | 0.2811 |
-| Cost per 1,000 orders | ₹6,183.11 | ₹6,076.51 |
+| TN | 1,821 | 1,929 |
+| FP | 414 | 306 |
+| FN | 72 | 85 |
+| TP | 85 | 72 |
+| Precision | 0.1703 | 0.1905 |
+| Recall | 0.5414 | 0.4586 |
+| F1 | 0.2591 | 0.2692 |
+| Cost per 1,000 orders | ₹6,208.19 | ₹6,183.11 |
 
-At threshold 0.61, test-set cost decreased by ₹106.60 per 1,000 orders compared with threshold 0.50.
+At threshold 0.58, test-set cost decreased by ₹25.08 per 1,000 orders compared with threshold 0.50.
 
-This comparison is a reporting result. The threshold was not changed based on test performance.
+This comparison is a reporting result. The threshold was not changed based on test performance. The 34-feature fitted model in `scripts/partB_cancel_threshold.py` matches the saved `models/cancel_pipeline.joblib` test probabilities exactly (`max abs diff = 0.0`).
 
 The selected threshold is stored in:
 
@@ -322,6 +324,6 @@ The cancellation-risk stage compared linear, resampling and tree-based approache
 
 Default logistic regression achieved the highest mean cross-validation PR-AUC, while XGBoost offered a more useful recall/F1 balance for the stated business objective.
 
-A threshold of 0.61 was selected using out-of-fold training probabilities and evaluated on the held-out test set using the specified false-negative and false-positive costs.
+A threshold of 0.58 was selected using out-of-fold training probabilities from the canonical 34-feature pipeline and evaluated on the held-out test set using the specified false-negative and false-positive costs.
 
 The final XGBoost pipeline, threshold configuration, SHAP global importance and individual explanations were successfully generated and verified.

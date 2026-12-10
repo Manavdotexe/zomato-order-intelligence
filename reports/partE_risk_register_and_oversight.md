@@ -19,15 +19,15 @@ Risk ratings are qualitative project assessments, not statistically calibrated p
 
 ## 2. Human Oversight Policy — Cancellation Risk
 
-The cancellation model produces a probability between 0 and 1. The existing classification threshold is 0.61, selected through five-fold stratified out-of-fold training predictions using assumed false-negative and false-positive costs.
+The cancellation model produces a probability between 0 and 1. The existing classification threshold is 0.58, selected through five-fold stratified out-of-fold training predictions from the canonical 34-feature pipeline using assumed false-negative and false-positive costs.
 
 The following probability bands are provisional operational guidance for the capstone. They are not independently validated business thresholds.
 
 | Risk band | Probability | Suggested handling |
 |---|---:|---|
 | Low | Below 0.30 | No cancellation-risk escalation. Continue normal order monitoring. |
-| Medium | 0.30 to below 0.61 | Keep under normal monitoring. A staff member may review if other operational warning signs exist. |
-| High | 0.61 or above | Flag for human review. Check order status and relevant operational context before taking action. |
+| Medium | 0.30 to below 0.58 | Keep under normal monitoring. A staff member may review if other operational warning signs exist. |
+| High | 0.58 or above | Flag for human review. Check order status and relevant operational context before taking action. |
 
 ### Required human review
 

@@ -36,13 +36,8 @@ CATEGORICAL_FEATURES = [
 ]
 
 
-def create_eta_preprocessing_pipeline(freq_counts):
-    """
-    Create the feature-engineering and preprocessing pipeline.
-
-    The first step must remain the FunctionTransformer so that
-    training and serving use identical feature engineering.
-    """
+def _create_preprocessing_pipeline(freq_counts, drop_first):
+    """Build the shared feature-engineering and ColumnTransformer pipeline."""
 
     numeric_pipeline = Pipeline(
         steps=[
@@ -57,7 +52,7 @@ def create_eta_preprocessing_pipeline(freq_counts):
             (
                 "encoder",
                 OneHotEncoder(
-                    drop="first",
+                    drop="first" if drop_first else None,
                     handle_unknown="ignore",
                     sparse_output=False,
                 ),
@@ -87,3 +82,24 @@ def create_eta_preprocessing_pipeline(freq_counts):
             ("preprocessor", preprocessor),
         ]
     )
+
+
+def create_eta_preprocessing_pipeline(freq_counts):
+    """
+    Create the feature-engineering and preprocessing pipeline for linear/ETA models.
+
+    Uses drop="first" one-hot encoding for full-rank linear design matrices.
+    The first step must remain the FunctionTransformer so that
+    training and serving use identical feature engineering.
+    """
+    return _create_preprocessing_pipeline(freq_counts, drop_first=True)
+
+
+def create_tree_preprocessing_pipeline(freq_counts):
+    """
+    Create the 34-feature preprocessing pipeline for tree-based cancellation models.
+
+    Uses full one-hot encoding (drop=None) so tree splits and SHAP explanations
+    retain every categorical level explicitly.
+    """
+    return _create_preprocessing_pipeline(freq_counts, drop_first=False)

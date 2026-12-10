@@ -7,15 +7,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import (
-    FunctionTransformer,
-    OneHotEncoder,
-    StandardScaler,
-)
-
 from xgboost import XGBClassifier
 
 
@@ -26,8 +18,7 @@ from xgboost import XGBClassifier
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.features import build_features
-from src.preprocessing import NUMERIC_FEATURES, CATEGORICAL_FEATURES
+from src.preprocessing import create_tree_preprocessing_pipeline
 
 TRAIN_PATH = PROJECT_ROOT / "data" / "train.csv"
 TEST_PATH = PROJECT_ROOT / "data" / "test.csv"
@@ -57,57 +48,7 @@ def load_data():
 
 
 # ---------------------------------------------------------
-# 2. CREATE TREE PREPROCESSING PIPELINE
-# ---------------------------------------------------------
-
-def create_tree_preprocessing_pipeline(freq_counts):
-
-    numeric_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-        ]
-    )
-
-    categorical_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            (
-                "encoder",
-                OneHotEncoder(
-                    handle_unknown="ignore",
-                    sparse_output=False,
-                ),
-            ),
-        ]
-    )
-
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("numeric", numeric_pipeline, NUMERIC_FEATURES),
-            ("categorical", categorical_pipeline, CATEGORICAL_FEATURES),
-        ],
-        remainder="drop",
-        sparse_threshold=0,
-    )
-
-    return Pipeline(
-        steps=[
-            (
-                "features",
-                FunctionTransformer(
-                    build_features,
-                    kw_args={"freq_counts": freq_counts},
-                    validate=False,
-                ),
-            ),
-            ("preprocessor", preprocessor),
-        ]
-    )
-
-
-# ---------------------------------------------------------
-# 3. BUILD FINAL CANCELLATION MODEL
+# 2. BUILD FINAL CANCELLATION MODEL
 # ---------------------------------------------------------
 
 def build_model(X_train, y_train):

@@ -5,7 +5,7 @@ Model Card — Cancellation-Risk Classification
 - Model family: XGBoost XGBClassifier
 - Pipeline stages: feature engineering → preprocessing → XGBoost classifier
 - Decision threshold artifact: models/cancel_threshold.json
-- Selected threshold: 0.61
+- Selected threshold: 0.58
 - Version: Project artifact version 1.0.0
 - Data: Synthetic project dataset; not official Zomato data.
 2. Intended purpose
@@ -27,36 +27,36 @@ order_id, customer_id, restaurant_id, order_ts, city, items, order_value_inr, di
 
 The serving API constructs features from its request schema and supplies unavailable training-schema fields as missing values through the fitted pipeline. The raw schema above should not be interpreted as a list of fields all supplied by the API or all used directly by the final estimator.
 5. Decision threshold
-The selected threshold is 0.61.
-- Threshold selection method: 5-fold stratified out-of-fold training probabilities.
+The selected threshold is 0.58.
+- Threshold selection method: 5-fold stratified out-of-fold training probabilities (canonical 34-feature pipeline).
 - Assumed false-negative cost: ₹120.
 - Assumed false-positive cost: ₹15.
-- Out-of-fold estimated cost: ₹6,230.14 per 1,000 orders.
+- Out-of-fold estimated cost: ₹6,200.36 per 1,000 orders.
 The threshold was selected using out-of-fold training predictions, not by tuning on the held-out test set. The cost values are project assumptions, not measured business losses.
 6. Evaluation
-Held-out test results at threshold 0.61:
+Held-out test results at threshold 0.58:
 Metric	Result
 PR-AUC	0.2178
-Precision	0.2000
-Recall	0.4076
-F1	0.2683
-True negatives	1,979
-False positives	256
-False negatives	93
-True positives	64
-Estimated cost per 1,000 orders	₹6,270.90
+Precision	0.1905
+Recall	0.4586
+F1	0.2692
+True negatives	1,929
+False positives	306
+False negatives	85
+True positives	72
+Estimated cost per 1,000 orders	₹6,183.11
 
 
 The held-out test cancellation prevalence was approximately 6.56%. Results are based on synthetic data.
 7. Fairness evaluation
-A city-wise audit was conducted across Bengaluru, Delhi, Hyderabad, Mumbai, and Pune using the global threshold of 0.61.
+A city-wise audit was conducted across Bengaluru, Delhi, Hyderabad, Mumbai, and Pune using the global threshold of 0.58.
 
 Key findings:
-- Demographic parity difference across city groups: 0.0486.
-- Equal opportunity difference across city groups: 0.2100.
-- Selection ratio: 0.70, below the project's 0.80 screening threshold.
-- Bengaluru had the lowest observed recall (0.2727).
-- Mumbai had the highest observed false-positive rate (0.1431).
+- Demographic parity difference across city groups: 0.0603.
+- Equal opportunity difference across city groups: 0.1964.
+- Selection ratio: 0.6955, below the project's 0.80 screening threshold.
+- Bengaluru had the lowest observed recall (0.3636).
+- Mumbai had the highest observed false-positive rate (0.1794).
 These are geographic/service-group comparisons. The dataset does not contain protected demographic attributes, so this is not a complete protected-group fairness assessment. The metrics identify differences for investigation; they do not prove discrimination.
 8. Limitations and known risks
 - Data are synthetic and may not represent real cancellation behaviour or class prevalence.

@@ -40,31 +40,31 @@ The neural-network fitting subset was separated from a stratified validation sub
 5. Checkpoint verification
 The best checkpoint was reloaded into a freshly constructed model. The maximum absolute difference between original and reloaded validation logits was 0.000000000000, satisfying the required tolerance below 1e-6.
 6. Held-out test comparison
-Both models were evaluated on the same held-out test set using the Stage 2 threshold of 0.61.
+Both models were evaluated on the same held-out test set using the Stage 2 threshold of 0.58.
 Metric	PyTorch MLP	Stage 2 XGBoost
 PR-AUC	0.2097	0.2178
-Precision	0.1803	0.2000
-Recall	0.4777	0.4076
-F1	0.2618	0.2683
-TN	1,894	1,979
-FP	341	256
-FN	82	93
-TP	75	64
-Cost per 1,000 orders	₹6,252.09	₹6,270.90
+Precision	0.1653	0.1905
+Recall	0.5287	0.4586
+F1	0.2519	0.2692
+TN	1,816	1,929
+FP	419	306
+FN	74	85
+TP	83	72
+Cost per 1,000 orders	₹6,339.88	₹6,183.11
 
 
-At the shared threshold, the MLP has higher recall and a slightly lower estimated cost (₹18.81 less per 1,000 orders). XGBoost has higher PR-AUC, precision, and F1. The cost difference is small and should not be treated as decisive evidence of superiority.
+At the shared threshold, the MLP has higher recall, while XGBoost has higher PR-AUC, precision, and F1 and a lower estimated cost by ₹156.77 per 1,000 orders.
 
-The threshold 0.61 was selected from Stage 2 out-of-fold training predictions, not tuned on the held-out test set.
+The threshold 0.58 was selected from Stage 2 34-feature out-of-fold training predictions, not tuned on the held-out test set.
 7. Limitations and risks
 - The experiment uses synthetic data and does not establish real-world performance.
-- The MLP has lower test PR-AUC, precision, and F1 than XGBoost in this comparison.
-- Its slightly lower estimated cost is based on assumed false-positive and false-negative costs.
+- The MLP has lower test PR-AUC, precision, and F1, and higher estimated operating cost than XGBoost in this comparison.
+- Operating cost comparisons are based on assumed false-positive and false-negative costs.
 - The validation preprocessing caveat described above should be considered when interpreting validation metrics.
 - Neural-network predictions may be difficult to explain to operators compared with the project's XGBoost model, whose feature contributions were examined using SHAP.
 - No production API integration or real-world validation is established for this challenger.
 8. Governance recommendation
-Retain this model as an experimental challenger. Do not replace the XGBoost API model based only on the small estimated cost difference. Any promotion requires a controlled evaluation, representative data, operational validation, fairness review, explainability assessment, and documented approval.
+Retain this model as an experimental challenger. Do not replace the XGBoost API model. Any future promotion requires a controlled evaluation, representative data, operational validation, fairness review, explainability assessment, and documented approval.
 9. Reproducibility and artifacts
 - Training script: scripts/partB_neural_challenger.py
 - Weights: models/cancel_mlp.pt

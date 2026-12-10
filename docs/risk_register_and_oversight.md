@@ -21,32 +21,32 @@ Risk ratings are qualitative project assessments, not statistically calibrated p
 
 The cancellation model produces a probability between 0 and 1.
 
-The selected classification threshold is **0.61**, chosen using five-fold stratified out-of-fold training predictions and the assumed false-negative and false-positive costs.
+The selected classification threshold is **0.58**, chosen using five-fold stratified out-of-fold training predictions from the canonical 34-feature XGBoost pipeline and the assumed false-negative and false-positive costs.
 
 The following three risk bands use evaluated thresholds from the Part B cost sweep:
 
 - **0.30:** lower triage boundary for identifying orders that may need proactive attention.
-- **0.61:** selected cancellation decision threshold, which produced the lowest observed cost in the evaluated sweep.
+- **0.58:** selected cancellation decision threshold, which produced the lowest observed cost in the evaluated sweep.
 
 ### 2.1 Risk-band thresholds and actions
 
 | Risk band | Cancellation probability | Operational action |
 |---|---|---|
 | Low | Below 0.30 | No additional action. Continue normal order processing. |
-| Medium | 0.30 to below 0.61 | Send a proactive order-confirmation message to the customer. |
-| High | 0.61 or above | Escalate to human support for a support call and review. |
+| Medium | 0.30 to below 0.58 | Send a proactive order-confirmation message to the customer. |
+| High | 0.58 or above | Escalate to human support for a support call and review. |
 
 These bands are an operational proposal for human oversight, not proof that an intervention will prevent cancellation.
 
 ### 2.2 Expected order volumes
 
-The estimates below are derived from 9,568 out-of-fold training predictions.
+The estimates below are derived from 9,568 out-of-fold training predictions from the canonical 34-feature pipeline.
 
 | Risk band | Orders in OOF data | Expected orders per 1,000 | Share |
 |---|---:|---:|---:|
-| Low | 5,755 | 601 | 60.15% |
-| Medium | 2,651 | 277 | 27.71% |
-| High | 1,162 | 121 | 12.14% |
+| Low | 5,787 | 605 | 60.48% |
+| Medium | 2,458 | 257 | 25.69% |
+| High | 1,323 | 138 | 13.83% |
 | **Total** | **9,568** | **1,000** | **100%** |
 
 Volumes are estimates based on the training out-of-fold score distribution. Actual production volumes may differ.
@@ -58,20 +58,20 @@ The Part B cost function assigns:
 - False negative (missed cancellation): INR 120.
 - False positive (unnecessary intervention): INR 15.
 
-At the selected 0.61 threshold, the confusion outcomes can be decomposed across the three probability bands:
+At the selected 0.58 threshold, the confusion outcomes can be decomposed across the three probability bands:
 
 | Risk band | Actual cancellations | Non-cancellations | Model cost contribution |
 |---|---:|---:|---:|
-| Low | 182 missed cancellations | 5,573 correctly left unflagged | INR 21,840 |
-| Medium | 200 missed cancellations at the 0.61 threshold | 2,451 correctly left unflagged | INR 24,000 |
-| High | 244 correctly flagged cancellations | 918 false-positive flags | INR 13,770 |
-| **Total** | **626** | **8,942** | **INR 59,610** |
+| Low | 192 missed cancellations | 5,595 correctly left unflagged | INR 23,040 |
+| Medium | 170 missed cancellations at the 0.58 threshold | 2,288 correctly left unflagged | INR 20,400 |
+| High | 264 correctly flagged cancellations | 1,059 false-positive flags | INR 15,885 |
+| **Total** | **626** | **8,942** | **INR 59,325** |
 
-The total corresponds to INR 6,230.14 per 1,000 orders at threshold 0.61.
+The total corresponds to INR 6,200.36 per 1,000 orders at threshold 0.58.
 
-For comparison, threshold 0.30 produces a total model cost of INR 72,375, or INR 7,564.28 per 1,000 orders. This is higher than the selected 0.61 threshold under the project's assumed cost function.
+For comparison, threshold 0.30 produces a total model cost of INR 73,245, or INR 7,655.20 per 1,000 orders. This is higher than the selected 0.58 threshold under the project's assumed cost function.
 
-The medium band is treated as an operational confirmation-message tier rather than an automatic cancellation decision. Its 200 observed cancellations and 2,451 non-cancellations describe model outcomes in that score range; they do not establish how many cancellations a message would prevent.
+The medium band is treated as an operational confirmation-message tier rather than an automatic cancellation decision. Its 170 observed cancellations and 2,288 non-cancellations describe model outcomes in that score range; they do not establish how many cancellations a message would prevent.
 
 The cost function does not include the operating cost of messages or support calls, nor does it measure the effectiveness of those interventions.
 

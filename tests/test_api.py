@@ -57,7 +57,7 @@ def test_info_endpoint():
     # Cancellation-risk model
     assert data["models"]["cancel_risk"]["name"] == "XGBClassifier"
     assert data["models"]["cancel_risk"]["version"] == "1.0.0"
-    assert data["models"]["cancel_risk"]["decision_threshold"] == 0.61
+    assert data["models"]["cancel_risk"]["decision_threshold"] == 0.58
 
     # Hybrid support retrieval configuration
     assert (

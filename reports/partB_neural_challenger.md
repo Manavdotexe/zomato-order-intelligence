@@ -81,9 +81,9 @@ The required difference was below 1e-6. Assertion passed.
 
 ## 6. Final test comparison
 
-Both models were evaluated on the same held-out test orders using the Stage 2 threshold of 0.61.
+Both models were evaluated on the same held-out test orders using the Stage 2 threshold of 0.58.
 
-This threshold was selected using Stage 2 out-of-fold training predictions, not the test set.
+This threshold was selected using Stage 2 34-feature out-of-fold training predictions, not the test set.
 
 Business costs:
 - False negative: ₹120
@@ -91,12 +91,12 @@ Business costs:
 
 | model           |   threshold |   pr_auc |   precision |   recall |     f1 |   TN |   FP |   FN |   TP |   cost_inr_per_1000 |
 |:----------------|------------:|---------:|------------:|---------:|-------:|-----:|-----:|-----:|-----:|--------------------:|
-| PyTorch MLP     |      0.6100 |   0.2097 |      0.1803 |   0.4777 | 0.2618 | 1894 |  341 |   82 |   75 |           6252.0903 |
-| Stage 2 XGBoost |      0.6100 |   0.2178 |      0.2000 |   0.4076 | 0.2683 | 1979 |  256 |   93 |   64 |           6270.9030 |
+| PyTorch MLP     |      0.5800 |   0.2097 |      0.1653 |   0.5287 | 0.2519 | 1816 |  419 |   74 |   83 |           6339.8829 |
+| Stage 2 XGBoost |      0.5800 |   0.2178 |      0.1905 |   0.4586 | 0.2692 | 1929 |  306 |   85 |   72 |           6183.1104 |
 
 ## 7. Recommendation
 
-On the held-out test set, PyTorch MLP has the lower operating cost by ₹18.81 per 1,000 orders. Stage 2 XGBoost has the higher PR-AUC, while PyTorch MLP has the higher recall at the shared Stage 2 threshold. The neural network demonstrates a nonlinear alternative, but its added complexity should be justified by measurable operational gains. XGBoost has an interpretability advantage in this project because its feature contributions were examined using SHAP in Stage 2. Prefer the model with the lower business cost unless the other model's ranking or recall advantage is important enough to justify the additional cost. These results use synthetic data and do not establish production performance.
+On the held-out test set, Stage 2 XGBoost has the lower operating cost by ₹156.77 per 1,000 orders, as well as higher PR-AUC, precision, and F1. PyTorch MLP has the higher recall at the shared Stage 2 threshold. The neural network demonstrates a nonlinear alternative, but its added complexity is not justified here given its higher operating cost and lower PR-AUC. XGBoost also has an interpretability advantage in this project because its feature contributions were examined using SHAP in Stage 2. Prefer Stage 2 XGBoost unless recall is weighted heavily enough to justify the additional false-positive cost. These results use synthetic data and do not establish production performance.
 
 ## 8. Limitations
 

@@ -376,16 +376,16 @@ The following are the recorded evaluation results from the current synthetic-dat
 |---|---:|
 | Model | XGBoost classifier |
 | Test PR-AUC | 0.2178 |
-| Precision | 0.2000 |
-| Recall | 0.4076 |
-| F1 | 0.2683 |
-| Selected threshold | 0.61 |
+| Precision | 0.1905 |
+| Recall | 0.4586 |
+| F1 | 0.2692 |
+| Selected threshold | 0.58 |
 
-The threshold was selected using five-fold stratified out-of-fold training predictions and assumed false-negative and false-positive costs.
+The threshold was selected using five-fold stratified out-of-fold training predictions from the canonical 34-feature tree pipeline and assumed false-negative and false-positive costs.
 
 ### Neural challenger
 
-The MLP was evaluated as an experimental challenger. It achieved test PR-AUC 0.2097, recall 0.4777, precision 0.1803 and F1 0.2618 at the shared threshold. XGBoost remains the selected cancellation model based on its higher PR-AUC, precision and F1.
+The MLP was evaluated as an experimental challenger. It achieved test PR-AUC 0.2097, recall 0.5287, precision 0.1653 and F1 0.2519 at the shared threshold. XGBoost remains the selected cancellation model based on its higher PR-AUC, precision, F1 and lower estimated operating cost.
 
 ### Customer intelligence
 
