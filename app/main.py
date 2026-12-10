@@ -473,12 +473,12 @@ def predict_eta(order: OrderRequest):
         )
 
         return {
-            "eta_minutes": round(prediction, 2),
+            "eta_minutes": float(prediction),
             "model_version": MODEL_VERSION,
 
             # Backward-compatible fields for earlier tests.
             "prediction": "delivery_time",
-            "predicted_delivery_time_min": round(prediction, 2),
+            "predicted_delivery_time_min": float(prediction),
             "unit": "minutes",
         }
 
@@ -537,7 +537,7 @@ def predict_cancel_risk(order: OrderRequest):
         )
 
         return {
-            "cancel_probability": round(probability, 4),
+            "cancel_probability": float(probability),
             "flag": bool(flag),
             "threshold": CANCEL_THRESHOLD,
             "model_version": MODEL_VERSION,
@@ -580,7 +580,7 @@ def predict_cancellation(order: OrderRequest):
 
         return {
             "prediction": "cancellation_risk",
-            "cancellation_probability": round(probability, 4),
+            "cancellation_probability": float(probability),
             "threshold": CANCEL_THRESHOLD,
             "predicted_cancelled": bool(flag),
             "risk_level": "high" if flag else "low",

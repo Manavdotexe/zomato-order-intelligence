@@ -1,7 +1,11 @@
 
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import app, eta_model, cancel_model, CANCEL_THRESHOLD
 
 client = TestClient(app)
 
@@ -180,3 +184,58 @@ def test_support_empty_question_is_rejected():
     )
 
     assert response.status_code == 422
+
+
+def test_api_offline_parity_five_clean_rows():
+    test_path = Path(__file__).resolve().parents[1] / "data" / "test.csv"
+    clean_rows = pd.read_csv(test_path).dropna().head(5)
+
+    assert len(clean_rows) == 5
+
+    for _, row in clean_rows.iterrows():
+        payload = {
+            "restaurant_id": int(row["restaurant_id"]),
+            "order_ts": str(row["order_ts"]),
+            "city": str(row["city"]),
+            "items": int(row["items"]),
+            "order_value_inr": float(row["order_value_inr"]),
+            "distance_km": float(row["distance_km"]),
+            "weather": str(row["weather"]),
+            "payment_mode": str(row["payment_mode"]),
+            "promo_used": int(row["promo_used"]),
+        }
+
+        offline_eta = float(
+            eta_model.predict(
+                pd.DataFrame([row.drop(labels=["delivery_time_min"])])
+            )[0]
+        )
+        offline_cancel_prob = float(
+            cancel_model.predict_proba(
+                pd.DataFrame([row.drop(labels=["cancelled"])])
+            )[0, 1]
+        )
+        offline_flag = bool(offline_cancel_prob >= CANCEL_THRESHOLD)
+
+        eta_response = client.post("/predict/eta", json=payload)
+        assert eta_response.status_code == 200
+        eta_data = eta_response.json()
+
+        assert np.isclose(
+            eta_data["eta_minutes"],
+            offline_eta,
+            rtol=0,
+            atol=1e-9,
+        )
+
+        cancel_response = client.post("/predict/cancel-risk", json=payload)
+        assert cancel_response.status_code == 200
+        cancel_data = cancel_response.json()
+
+        assert np.isclose(
+            cancel_data["cancel_probability"],
+            offline_cancel_prob,
+            rtol=0,
+            atol=1e-9,
+        )
+        assert cancel_data["flag"] is offline_flag
