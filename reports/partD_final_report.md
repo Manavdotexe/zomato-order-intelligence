@@ -14,65 +14,122 @@ The work covers:
 
 The policy corpus contains 18 synthetic help-centre documents. Retrieval performance is evaluated against 16 golden questions, and out-of-scope behaviour is evaluated against eight additional questions.
 
-**Implementation note:** Some language-model-dependent components use deterministic fallback implementations. In particular, ticket classification, answer generation and answer judging use deterministic logic rather than a live generative LLM. Results should therefore be interpreted as evaluation of the implemented pipeline and fallback behaviour, not as evidence of live LLM performance.
+**Implementation note:** Ticket classification (Task 1) now runs genuine local generative LLM inference (`Qwen/Qwen2.5-0.5B-Instruct` via `src/llm.py` and `app/triage.py`, zero fallback usage). Grounded answer generation (Task 4), Level-2 security heuristics (Task 5.1), and answer judging (Task 6) still use deterministic implementations and are untouched in this phase.
 
 ---
 
 ## 2. Task 1 - Prompt-engineered ticket triage
 
-### Objective
+### Objective and model configuration
 
-Classify support tickets into exactly one of six categories:
+Classify support tickets into exactly one of six categories (`refund`, `wrong_item`, `payment_failure`, `account`, `delivery_delay`, `food_quality`) using genuine local LLM inference and strict JSON output validation.
 
-- refund
-- wrong_item
-- payment_failure
-- account
-- delivery_delay
-- food_quality
+- **Model and runtime:** `Qwen/Qwen2.5-0.5B-Instruct` loaded once as a CPU singleton (`torch.float32`, `model.eval()`, `torch.no_grad()`) via `src/llm.py`.
+- **Decoding settings:** Deterministic greedy decoding (`GenerationConfig(do_sample=False, temperature=None, top_p=None, top_k=None, max_new_tokens=48)`) with the tokenizer's chat template.
+- **Fallback policy:** Disabled (`allow_fallback=False`, `use_fallback=False`); model load or generation errors raise `LLMInferenceError` instead of falling back to regex rules. All 200 evaluation calls recorded `used_fallback=False` and `is_genuine_llm=True`.
 
-Two prompt files were prepared:
+### Methodology and disjointness audit
 
-- `prompts/triage_zero_shot.txt`
-- `prompts/triage_few_shot.txt`
+Two prompt templates were evaluated via `scripts/partD_triage.py`:
 
-Both specify the assistant role, classification task, allowed labels and JSON-only output format. The few-shot prompt includes six examples, one for each category.
+- `prompts/triage_zero_shot.txt` (zero-shot role, labels, constraints, JSON schema)
+- `prompts/triage_few_shot.txt` (same instructions plus six worked examples, one per category)
 
-The evaluation uses the same 100-ticket sample for both prompts, selected using `random_state=42`. The script also checks that few-shot example texts do not overlap with evaluation ticket texts.
+Prompt insertion uses safe single-placeholder replacement (`prompt.replace("{ticket_text}", text, 1)`) so literal JSON braces in the templates remain intact.
 
-### Results
+Both prompts were evaluated in a single pass per mode (200 total model inferences: 100 zero-shot + 100 few-shot) on the fixed sample `tickets.sample(n=100, random_state=42)` from `data/tickets.csv` (600 total tickets). Normalised text checks confirmed 0 overlaps between the 6 worked examples and the 100-ticket sample, with 11 to 19 unused distinct ticket texts remaining per category. Responses must parse to `{"category": "<allowed_label>"}` (with optional outer Markdown JSON fence unwrapping); malformed JSON, extra keys, prose-wrapped text, or unknown labels remain `None` (`__INVALID__`) and count as incorrect.
 
-| Metric | Zero-shot | Few-shot |
-|---|---:|---:|
-| Accuracy | 0.6000 | 0.6000 |
-| Invalid output rate | 0.0000 | 0.0000 |
+### Overall results (Genuine Qwen2.5-0.5B-Instruct vs. prior regex baseline)
 
-Both approaches achieved 60% accuracy. There was no measurable improvement from the few-shot prompt in this implementation because the classifier uses the same deterministic fallback logic for both prompt configurations.
+| Method / Prompt Mode | Engine | Sample | Accuracy | Invalid Count (Rate) | Macro Precision | Macro Recall | Macro F1 | Weighted F1 | Mean Latency (s/ticket) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historical baseline (zero- & few-shot) | Deterministic regex (`_fallback_generate`, prompt-agnostic) | 100 | 0.6000 | 0 (0.0000) | 0.87 | 0.66 | 0.63 | — | — |
+| **Zero-shot LLM (`triage_zero_shot.txt`)** | `Qwen/Qwen2.5-0.5B-Instruct` (CPU greedy) | 100 | **0.4300** | 0 (0.0000) | 0.4700 | 0.3924 | 0.3342 | 0.3448 | 1.274 |
+| **Few-shot LLM (`triage_few_shot.txt`)** | `Qwen/Qwen2.5-0.5B-Instruct` (CPU greedy) | 100 | **0.8200** | 0 (0.0000) | 0.7158 | 0.7984 | 0.7474 | 0.7593 | 1.823 |
+
+Key findings from the comparison:
+
+- **Zero-shot LLM vs. prior regex baseline:** Under zero-shot prompting alone, `Qwen/Qwen2.5-0.5B-Instruct` achieved **43.0% accuracy** — **17.0 percentage points worse** than the historical regex fallback (`60.0%`). Small-model LLM inference without task examples does not automatically outperform domain keywords.
+- **Few-shot LLM vs. zero-shot LLM and regex:** Adding six worked examples raised accuracy from **43.0% to 82.0%** (**+39.0 pp** over zero-shot LLM, **+22.0 pp** over the prior regex baseline) and raised Macro F1 from `0.3342` to `0.7474`.
+- **Per-ticket comparison (zero-shot vs. few-shot):** Predictions differed on **50 of 100 tickets** (`both_correct=42`, `few_shot_fixed=40`, `zero_shot_only_correct=1` on `ticket_id=427`, `both_wrong=17`), directly demonstrating that the model genuinely conditions on the prompt examples.
 
 ### Per-class results
 
-| Category | Precision | Recall | F1 |
-|---|---:|---:|---:|
-| refund | 1.00 | 1.00 | 1.00 |
-| wrong_item | 1.00 | 0.28 | 0.43 |
-| payment_failure | 1.00 | 0.09 | 0.16 |
-| account | 0.25 | 1.00 | 0.39 |
-| delivery_delay | 1.00 | 0.89 | 0.94 |
-| food_quality | 1.00 | 0.73 | 0.85 |
+#### Zero-shot LLM (`Qwen/Qwen2.5-0.5B-Instruct`)
 
-Macro precision: 0.87
-Macro recall: 0.66
-Macro F1: 0.63
+| Category | Precision | Recall | F1 | Support | Invalid |
+|---|---:|---:|---:|---:|---:|
+| refund | 1.0000 | 0.2308 | 0.3750 | 13 | 0 |
+| wrong_item | 0.3051 | 1.0000 | 0.4675 | 18 | 0 |
+| payment_failure | 0.5152 | 0.7391 | 0.6071 | 23 | 0 |
+| account | 1.0000 | 0.3846 | 0.5556 | 13 | 0 |
+| delivery_delay | 0.0000 | 0.0000 | 0.0000 | 18 | 0 |
+| food_quality | 0.0000 | 0.0000 | 0.0000 | 15 | 0 |
 
-### Confusion analysis
+Zero-shot averages: Macro P/R/F1 = `0.4700 / 0.3924 / 0.3342`; Weighted P/R/F1 = `0.4334 / 0.4300 / 0.3448`.
 
-The classifier correctly identified all refund tickets and most delivery-delay and food-quality tickets.
+#### Few-shot LLM (`Qwen/Qwen2.5-0.5B-Instruct`)
 
-The largest errors occurred when wrong-item and payment-failure tickets were classified as account tickets. This indicates that the deterministic fallback rules do not adequately distinguish some categories.
+| Category | Precision | Recall | F1 | Support | Invalid |
+|---|---:|---:|---:|---:|---:|
+| refund | 1.0000 | 1.0000 | 1.0000 | 13 | 0 |
+| wrong_item | 0.7083 | 0.9444 | 0.8095 | 18 | 0 |
+| payment_failure | 0.9200 | 1.0000 | 0.9583 | 23 | 0 |
+| account | 1.0000 | 0.8462 | 0.9167 | 13 | 0 |
+| delivery_delay | 0.6667 | 1.0000 | 0.8000 | 18 | 0 |
+| food_quality | 0.0000 | 0.0000 | 0.0000 | 15 | 0 |
 
-### Conclusion
+Few-shot averages: Macro P/R/F1 = `0.7158 / 0.7984 / 0.7474`; Weighted P/R/F1 = `0.7191 / 0.8200 / 0.7593`.
 
-The implementation produces valid structured output, but classification quality is uneven across categories. A trained classifier or actual LLM-based classification with a controlled evaluation would be a useful improvement.
+### Confusion matrices and per-class weaknesses
+
+#### Zero-shot 6×6 confusion matrix (rows = actual, columns = predicted; invalid = 0 in all rows)
+
+| Actual \ Predicted | refund | wrong_item | payment_failure | account | delivery_delay | food_quality | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| refund (13) | 3 | 0 | 10 | 0 | 0 | 0 | 0 |
+| wrong_item (18) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| payment_failure (23) | 0 | 6 | 17 | 0 | 0 | 0 | 0 |
+| account (13) | 0 | 2 | 6 | 5 | 0 | 0 | 0 |
+| delivery_delay (18) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| food_quality (15) | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+
+#### Few-shot 6×6 confusion matrix (rows = actual, columns = predicted; invalid = 0 in all rows)
+
+| Actual \ Predicted | refund | wrong_item | payment_failure | account | delivery_delay | food_quality | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| refund (13) | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wrong_item (18) | 0 | 17 | 0 | 0 | 1 | 0 | 0 |
+| payment_failure (23) | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
+| account (13) | 0 | 0 | 2 | 11 | 0 | 0 | 0 |
+| delivery_delay (18) | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
+| food_quality (15) | 0 | 7 | 0 | 0 | 8 | 0 | 0 |
+
+Per-class failure modes:
+
+- **Zero-shot label collapse:** Without examples, the 0.5B model never predicted `delivery_delay` or `food_quality` (0/33 recall across both), routing all 18 `delivery_delay` and all 15 `food_quality` tickets into `wrong_item` (59 total `wrong_item` predictions), and routing 10/13 `refund` and 6/13 `account` tickets into `payment_failure`.
+- **Few-shot blind spot on `food_quality` (0/15, F1 = `0.0000`):** While few-shot prompting achieved `1.0000` recall on `refund`, `payment_failure`, and `delivery_delay` plus strong recall on `wrong_item` (`0.9444`) and `account` (`0.8462`), it failed on all 15 `food_quality` tickets — predicting `delivery_delay` (8) or `wrong_item` (7). Because the single few-shot `food_quality` example focuses on `"spoiled and had an unpleasant smell"`, the small model failed to generalise to stale/cold/taste phrasing and fell back to `delivery_delay` or `wrong_item`. Two `account` tickets were also misclassified as `payment_failure`.
+
+### Invalid output analysis
+
+- Both zero-shot and few-shot achieved **0 invalid predictions (`0.0000` invalid output rate)** under strict `{"category": label}` schema validation with outer Markdown JSON fence unwrapping.
+- Breakdown by `parse_status`:
+  - **Zero-shot:** `93` `valid_pure_json`, `7` `valid_fenced_json` (` ```json ... ``` `).
+  - **Few-shot:** `86` `valid_pure_json`, `14` `valid_fenced_json` (` ```json ... ``` `).
+- Notably, **7% of zero-shot** and **14% of few-shot** outputs included Markdown code fences despite the prompt constraint `"Do not include explanations, markdown, or extra keys."` Safe outer-fence stripping prevents artificial parse failures while continuing to reject prose, extra keys, and unknown labels.
+
+### Runtime, resource usage and limitations of the 0.5B model
+
+- **Model load time (cached local weights):** `11.27s` once per process.
+- **Zero-shot inference (100 tickets):** `127.36s` total, `1.274s` mean latency per ticket (median `1.136s`, range `0.998s`–`4.544s`).
+- **Few-shot inference (100 tickets):** `182.29s` total, `1.823s` mean latency per ticket (median `1.776s`, range `1.518s`–`2.434s`), ~43% slower due to the longer few-shot prompt.
+- **Combined 200-call evaluation runtime:** `309.81s` (~5.2 minutes) on CPU (`torch==2.15.0+cpu`, `float32`).
+- **Peak process memory:** `2413.8 MiB` working set (`2436.5 MiB` peak RSS, ~2.38 GiB).
+- **Honest limitations of `Qwen/Qwen2.5-0.5B-Instruct`:** At 0.5B parameters, instruction adherence without examples is weak (43% zero-shot accuracy, worse than simple domain regex), few-shot generalisation fails completely on `food_quality` when ticket phrasing differs from the single example, formatting constraints against Markdown fences are violated in 7%–14% of outputs, and CPU latency (~1.3s–1.8s per ticket) is roughly three orders of magnitude slower than sub-millisecond rule heuristics.
+
+### Provenance artefacts
+
+All single-pass evaluation outputs are saved in `reports/partD_triage_metrics.csv`, `reports/partD_triage_per_class.csv`, `reports/partD_triage_confusion.csv`, and `reports/partD_triage_predictions.csv` (omitting raw ticket text strings while keeping `ticket_id`, true/predicted category, `raw_output`, `inference_latency_seconds`, `model_id`, `used_fallback`, `is_genuine_llm`, `parse_status`, and `prompt_mode`).
 
 ---
 
@@ -370,7 +427,7 @@ Part D demonstrates a complete prototype pipeline for customer-support triage, p
 
 Key findings:
 
-- Ticket triage achieved 60% accuracy, with weak recall for wrong-item and payment-failure categories.
+- Ticket triage using genuine `Qwen/Qwen2.5-0.5B-Instruct` CPU inference achieved **43.0% accuracy** (Macro F1 `0.3342`) in zero-shot mode and **82.0% accuracy** (Macro F1 `0.7474`) in few-shot mode across the 100-ticket sample (`0.0000` invalid rate in both modes), with zero recall on `food_quality` (0/15) in both modes.
 - The policy retrieval index contains all 18 documents and uses normalized 384-dimensional embeddings.
 - Hybrid retrieval and cross-encoder reranking achieved the strongest retrieval results, with HitRate@3 of 87.5% and MRR of 0.8631.
 - The selected similarity threshold of 0.25 achieved 87.50% combined correct behaviour on the 24-question threshold evaluation.
@@ -379,7 +436,7 @@ Key findings:
 
 ## 9. Limitations and future improvements
 
-1. Replace deterministic ticket classification with a trained classifier or actual LLM-based classifier and evaluate both prompts under the same model.
+1. Improve ticket triage further by testing a larger instruction model or expanding `food_quality` representation beyond a single example phrasing.
 2. Use a live language model for grounded answer generation while retaining strict context-only instructions.
 3. Expand the golden set and out-of-scope set, especially with difficult near-domain questions.
 4. Improve query expansion and policy-aware retrieval for vocabulary mismatches.
@@ -394,6 +451,6 @@ The Part D implementation completes the required workflow from ticket classifica
 
 The strongest retrieval configuration is hybrid RRF followed by cross-encoder reranking. The selected similarity threshold is 0.25 under the defined evaluation metric.
 
-The results also identify important limitations: ticket-category confusion, near-domain out-of-scope questions passing the similarity guardrail, and reliance on deterministic fallbacks for several language-model-dependent components.
+The results also identify important limitations: complete `food_quality` blind spot (0/15) and weak zero-shot accuracy (43%) in the 0.5B triage model, near-domain out-of-scope questions passing the similarity guardrail, and continued reliance on deterministic logic for grounded answer generation, Level-2 input guardrails and answer judging.
 
 The project therefore provides a tested prototype and a measurable baseline for further improvement rather than claiming production-ready customer-support automation.

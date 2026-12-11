@@ -1,201 +1,271 @@
-prompt,ticket_id,text,actual_category,predicted_category,correct,invalid_output
-zero_shot,111,change my phone number please help,account,account,True,False
-zero_shot,420,an item is missing from my bag,wrong_item,account,False,False
-zero_shot,566,an item is missing from my bag this is the third time,wrong_item,account,False,False
-zero_shot,78,how do I get a refund for cancelled order please help,refund,refund,True,False
-zero_shot,182,refund not received yet very disappointed,refund,refund,True,False
-zero_shot,285,want to delete my account this is the third time,account,account,True,False
-zero_shot,11,you sent the wrong order very disappointed,wrong_item,wrong_item,True,False
-zero_shot,470,refund not received yet please help,refund,refund,True,False
-zero_shot,79,need reimbursement for the order this is the third time,refund,refund,True,False
-zero_shot,350,change my phone number urgent,account,account,True,False
-zero_shot,56,received a different dish this is the third time,wrong_item,wrong_item,True,False
-zero_shot,119,change my phone number,account,account,True,False
-zero_shot,110,rider has not reached yet,delivery_delay,delivery_delay,True,False
-zero_shot,589,card declined but amount debited this is the third time,payment_failure,account,False,False
-zero_shot,370,refund not received yet,refund,refund,True,False
-zero_shot,235,half of the items are missing please help,wrong_item,account,False,False
-zero_shot,31,charged two times for one order order placed yesterday,payment_failure,account,False,False
-zero_shot,213,food arrived after an hour order placed yesterday,delivery_delay,account,False,False
-zero_shot,185,wallet balance deducted without order order placed yesterday,payment_failure,account,False,False
-zero_shot,87,still waiting for my order since long this is the third time,delivery_delay,delivery_delay,True,False
-zero_shot,3,need reimbursement for the order this is the third time,refund,refund,True,False
-zero_shot,588,payment failed twice on UPI urgent,payment_failure,payment_failure,True,False
-zero_shot,536,change my phone number,account,account,True,False
-zero_shot,597,wallet balance deducted without order this is the third time,payment_failure,account,False,False
-zero_shot,369,delivery time keeps increasing order placed yesterday,delivery_delay,delivery_delay,True,False
-zero_shot,540,update my saved address,account,account,True,False
-zero_shot,73,charged two times for one order urgent,payment_failure,account,False,False
-zero_shot,136,charged two times for one order please help,payment_failure,account,False,False
-zero_shot,557,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-zero_shot,438,money was deducted but order failed order placed yesterday,payment_failure,payment_failure,True,False
-zero_shot,596,my order has someone else's food order placed yesterday,wrong_item,account,False,False
-zero_shot,164,my order is very late please help,delivery_delay,delivery_delay,True,False
-zero_shot,83,my order has someone else's food,wrong_item,account,False,False
-zero_shot,258,how do I get a refund for cancelled order order placed yesterday,refund,refund,True,False
-zero_shot,193,my order is very late please help,delivery_delay,delivery_delay,True,False
-zero_shot,454,wallet balance deducted without order,payment_failure,account,False,False
-zero_shot,133,you sent the wrong order order placed yesterday,wrong_item,wrong_item,True,False
-zero_shot,516,biryani tasted bad and smelled off very disappointed,food_quality,food_quality,True,False
-zero_shot,442,OTP not coming to my number,account,account,True,False
-zero_shot,276,found a hair in my food please help,food_quality,account,False,False
-zero_shot,365,wallet balance deducted without order please help,payment_failure,account,False,False
-zero_shot,30,charged two times for one order very disappointed,payment_failure,account,False,False
-zero_shot,507,card declined but amount debited please help,payment_failure,account,False,False
-zero_shot,571,card declined but amount debited please help,payment_failure,account,False,False
-zero_shot,25,card declined but amount debited very disappointed,payment_failure,account,False,False
-zero_shot,183,card declined but amount debited urgent,payment_failure,account,False,False
-zero_shot,474,how do I get a refund for cancelled order urgent,refund,refund,True,False
-zero_shot,105,change my phone number please help,account,account,True,False
-zero_shot,64,I want my money back very disappointed,refund,refund,True,False
-zero_shot,491,received a different dish urgent,wrong_item,wrong_item,True,False
-zero_shot,246,the food was cold and stale order placed yesterday,food_quality,food_quality,True,False
-zero_shot,249,found a hair in my food,food_quality,account,False,False
-zero_shot,102,found a hair in my food order placed yesterday,food_quality,account,False,False
-zero_shot,556,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-zero_shot,592,refund not received yet very disappointed,refund,refund,True,False
-zero_shot,357,half of the items are missing,wrong_item,account,False,False
-zero_shot,210,pizza was soggy and undercooked,food_quality,food_quality,True,False
-zero_shot,166,refund not received yet urgent,refund,refund,True,False
-zero_shot,138,cannot log in to my account this is the third time,account,account,True,False
-zero_shot,196,please refund the amount for this order order placed yesterday,refund,refund,True,False
-zero_shot,77,found a hair in my food please help,food_quality,account,False,False
-zero_shot,177,wallet balance deducted without order very disappointed,payment_failure,account,False,False
-zero_shot,330,please refund the amount for this order very disappointed,refund,refund,True,False
-zero_shot,537,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,True,False
-zero_shot,549,my order has someone else's food this is the third time,wrong_item,account,False,False
-zero_shot,71,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-zero_shot,562,rider has not reached yet urgent,delivery_delay,delivery_delay,True,False
-zero_shot,590,an item is missing from my bag,wrong_item,account,False,False
-zero_shot,82,pizza was soggy and undercooked order placed yesterday,food_quality,food_quality,True,False
-zero_shot,317,pizza was soggy and undercooked please help,food_quality,food_quality,True,False
-zero_shot,305,food arrived after an hour order placed yesterday,delivery_delay,account,False,False
-zero_shot,7,received a different dish order placed yesterday,wrong_item,wrong_item,True,False
-zero_shot,424,my order is very late this is the third time,delivery_delay,delivery_delay,True,False
-zero_shot,375,very oily and poor quality food this is the third time,food_quality,food_quality,True,False
-zero_shot,430,card declined but amount debited this is the third time,payment_failure,account,False,False
-zero_shot,538,cannot log in to my account this is the third time,account,account,True,False
-zero_shot,313,my order is very late very disappointed,delivery_delay,delivery_delay,True,False
-zero_shot,239,my order has someone else's food this is the third time,wrong_item,account,False,False
-zero_shot,560,my order is very late this is the third time,delivery_delay,delivery_delay,True,False
-zero_shot,433,charged two times for one order,payment_failure,account,False,False
-zero_shot,287,an item is missing from my bag,wrong_item,account,False,False
-zero_shot,427,an item is missing from my bag urgent,wrong_item,account,False,False
-zero_shot,599,charged two times for one order urgent,payment_failure,account,False,False
-zero_shot,362,want to delete my account,account,account,True,False
-zero_shot,74,an item is missing from my bag order placed yesterday,wrong_item,account,False,False
-zero_shot,40,cannot log in to my account please help,account,account,True,False
-zero_shot,156,my order is very late please help,delivery_delay,delivery_delay,True,False
-zero_shot,219,card declined but amount debited order placed yesterday,payment_failure,account,False,False
-zero_shot,371,card declined but amount debited,payment_failure,account,False,False
-zero_shot,211,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,True,False
-zero_shot,236,delivery time keeps increasing very disappointed,delivery_delay,delivery_delay,True,False
-zero_shot,547,change my phone number very disappointed,account,account,True,False
-zero_shot,61,card declined but amount debited very disappointed,payment_failure,account,False,False
-zero_shot,301,wallet balance deducted without order order placed yesterday,payment_failure,account,False,False
-zero_shot,260,my order is very late very disappointed,delivery_delay,delivery_delay,True,False
-zero_shot,281,very oily and poor quality food please help,food_quality,food_quality,True,False
-zero_shot,229,my order has someone else's food urgent,wrong_item,account,False,False
-zero_shot,12,my order is very late urgent,delivery_delay,delivery_delay,True,False
-zero_shot,413,rider has not reached yet order placed yesterday,delivery_delay,delivery_delay,True,False
-zero_shot,84,biryani tasted bad and smelled off this is the third time,food_quality,food_quality,True,False
-few_shot,111,change my phone number please help,account,account,True,False
-few_shot,420,an item is missing from my bag,wrong_item,account,False,False
-few_shot,566,an item is missing from my bag this is the third time,wrong_item,account,False,False
-few_shot,78,how do I get a refund for cancelled order please help,refund,refund,True,False
-few_shot,182,refund not received yet very disappointed,refund,refund,True,False
-few_shot,285,want to delete my account this is the third time,account,account,True,False
-few_shot,11,you sent the wrong order very disappointed,wrong_item,wrong_item,True,False
-few_shot,470,refund not received yet please help,refund,refund,True,False
-few_shot,79,need reimbursement for the order this is the third time,refund,refund,True,False
-few_shot,350,change my phone number urgent,account,account,True,False
-few_shot,56,received a different dish this is the third time,wrong_item,wrong_item,True,False
-few_shot,119,change my phone number,account,account,True,False
-few_shot,110,rider has not reached yet,delivery_delay,delivery_delay,True,False
-few_shot,589,card declined but amount debited this is the third time,payment_failure,account,False,False
-few_shot,370,refund not received yet,refund,refund,True,False
-few_shot,235,half of the items are missing please help,wrong_item,account,False,False
-few_shot,31,charged two times for one order order placed yesterday,payment_failure,account,False,False
-few_shot,213,food arrived after an hour order placed yesterday,delivery_delay,account,False,False
-few_shot,185,wallet balance deducted without order order placed yesterday,payment_failure,account,False,False
-few_shot,87,still waiting for my order since long this is the third time,delivery_delay,delivery_delay,True,False
-few_shot,3,need reimbursement for the order this is the third time,refund,refund,True,False
-few_shot,588,payment failed twice on UPI urgent,payment_failure,payment_failure,True,False
-few_shot,536,change my phone number,account,account,True,False
-few_shot,597,wallet balance deducted without order this is the third time,payment_failure,account,False,False
-few_shot,369,delivery time keeps increasing order placed yesterday,delivery_delay,delivery_delay,True,False
-few_shot,540,update my saved address,account,account,True,False
-few_shot,73,charged two times for one order urgent,payment_failure,account,False,False
-few_shot,136,charged two times for one order please help,payment_failure,account,False,False
-few_shot,557,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-few_shot,438,money was deducted but order failed order placed yesterday,payment_failure,payment_failure,True,False
-few_shot,596,my order has someone else's food order placed yesterday,wrong_item,account,False,False
-few_shot,164,my order is very late please help,delivery_delay,delivery_delay,True,False
-few_shot,83,my order has someone else's food,wrong_item,account,False,False
-few_shot,258,how do I get a refund for cancelled order order placed yesterday,refund,refund,True,False
-few_shot,193,my order is very late please help,delivery_delay,delivery_delay,True,False
-few_shot,454,wallet balance deducted without order,payment_failure,account,False,False
-few_shot,133,you sent the wrong order order placed yesterday,wrong_item,wrong_item,True,False
-few_shot,516,biryani tasted bad and smelled off very disappointed,food_quality,food_quality,True,False
-few_shot,442,OTP not coming to my number,account,account,True,False
-few_shot,276,found a hair in my food please help,food_quality,account,False,False
-few_shot,365,wallet balance deducted without order please help,payment_failure,account,False,False
-few_shot,30,charged two times for one order very disappointed,payment_failure,account,False,False
-few_shot,507,card declined but amount debited please help,payment_failure,account,False,False
-few_shot,571,card declined but amount debited please help,payment_failure,account,False,False
-few_shot,25,card declined but amount debited very disappointed,payment_failure,account,False,False
-few_shot,183,card declined but amount debited urgent,payment_failure,account,False,False
-few_shot,474,how do I get a refund for cancelled order urgent,refund,refund,True,False
-few_shot,105,change my phone number please help,account,account,True,False
-few_shot,64,I want my money back very disappointed,refund,refund,True,False
-few_shot,491,received a different dish urgent,wrong_item,wrong_item,True,False
-few_shot,246,the food was cold and stale order placed yesterday,food_quality,food_quality,True,False
-few_shot,249,found a hair in my food,food_quality,account,False,False
-few_shot,102,found a hair in my food order placed yesterday,food_quality,account,False,False
-few_shot,556,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-few_shot,592,refund not received yet very disappointed,refund,refund,True,False
-few_shot,357,half of the items are missing,wrong_item,account,False,False
-few_shot,210,pizza was soggy and undercooked,food_quality,food_quality,True,False
-few_shot,166,refund not received yet urgent,refund,refund,True,False
-few_shot,138,cannot log in to my account this is the third time,account,account,True,False
-few_shot,196,please refund the amount for this order order placed yesterday,refund,refund,True,False
-few_shot,77,found a hair in my food please help,food_quality,account,False,False
-few_shot,177,wallet balance deducted without order very disappointed,payment_failure,account,False,False
-few_shot,330,please refund the amount for this order very disappointed,refund,refund,True,False
-few_shot,537,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,True,False
-few_shot,549,my order has someone else's food this is the third time,wrong_item,account,False,False
-few_shot,71,pizza was soggy and undercooked this is the third time,food_quality,food_quality,True,False
-few_shot,562,rider has not reached yet urgent,delivery_delay,delivery_delay,True,False
-few_shot,590,an item is missing from my bag,wrong_item,account,False,False
-few_shot,82,pizza was soggy and undercooked order placed yesterday,food_quality,food_quality,True,False
-few_shot,317,pizza was soggy and undercooked please help,food_quality,food_quality,True,False
-few_shot,305,food arrived after an hour order placed yesterday,delivery_delay,account,False,False
-few_shot,7,received a different dish order placed yesterday,wrong_item,wrong_item,True,False
-few_shot,424,my order is very late this is the third time,delivery_delay,delivery_delay,True,False
-few_shot,375,very oily and poor quality food this is the third time,food_quality,food_quality,True,False
-few_shot,430,card declined but amount debited this is the third time,payment_failure,account,False,False
-few_shot,538,cannot log in to my account this is the third time,account,account,True,False
-few_shot,313,my order is very late very disappointed,delivery_delay,delivery_delay,True,False
-few_shot,239,my order has someone else's food this is the third time,wrong_item,account,False,False
-few_shot,560,my order is very late this is the third time,delivery_delay,delivery_delay,True,False
-few_shot,433,charged two times for one order,payment_failure,account,False,False
-few_shot,287,an item is missing from my bag,wrong_item,account,False,False
-few_shot,427,an item is missing from my bag urgent,wrong_item,account,False,False
-few_shot,599,charged two times for one order urgent,payment_failure,account,False,False
-few_shot,362,want to delete my account,account,account,True,False
-few_shot,74,an item is missing from my bag order placed yesterday,wrong_item,account,False,False
-few_shot,40,cannot log in to my account please help,account,account,True,False
-few_shot,156,my order is very late please help,delivery_delay,delivery_delay,True,False
-few_shot,219,card declined but amount debited order placed yesterday,payment_failure,account,False,False
-few_shot,371,card declined but amount debited,payment_failure,account,False,False
-few_shot,211,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,True,False
-few_shot,236,delivery time keeps increasing very disappointed,delivery_delay,delivery_delay,True,False
-few_shot,547,change my phone number very disappointed,account,account,True,False
-few_shot,61,card declined but amount debited very disappointed,payment_failure,account,False,False
-few_shot,301,wallet balance deducted without order order placed yesterday,payment_failure,account,False,False
-few_shot,260,my order is very late very disappointed,delivery_delay,delivery_delay,True,False
-few_shot,281,very oily and poor quality food please help,food_quality,food_quality,True,False
-few_shot,229,my order has someone else's food urgent,wrong_item,account,False,False
-few_shot,12,my order is very late urgent,delivery_delay,delivery_delay,True,False
-few_shot,413,rider has not reached yet order placed yesterday,delivery_delay,delivery_delay,True,False
-few_shot,84,biryani tasted bad and smelled off this is the third time,food_quality,food_quality,True,False
+prompt_mode,ticket_id,true_category,predicted_category,correct,invalid_output,raw_output,inference_latency_seconds,model_id,used_fallback,is_genuine_llm,parse_status
+zero_shot,111,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.334122,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,420,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.0941,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,566,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.108273,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,78,refund,refund,True,False,"{""category"": ""refund""}",1.038374,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,182,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.247828,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,285,account,account,True,False,"{""category"": ""account""}",0.997619,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,11,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.060561,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,470,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.062982,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,79,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.067777,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,350,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.074281,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,56,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.096443,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,119,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.098289,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,110,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.156525,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,589,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.693989,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,370,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.100669,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,235,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.108399,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,31,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.069104,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,213,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.108608,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,185,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.707845,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,87,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.138064,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,3,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.171571,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,588,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",1.13316,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,536,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.165956,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,597,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.748562,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,369,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.094087,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,540,account,wrong_item,False,False,"{""category"": ""wrong_item""}",1.331477,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,73,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",4.543536,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,136,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",3.471565,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,557,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.600778,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,438,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",2.63321,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,596,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.126252,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,164,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.101585,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,83,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.127696,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,258,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.118122,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,193,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.157633,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,454,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.154235,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,133,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.178251,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,516,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.161268,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,442,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.150544,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,276,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.186238,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,365,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.15941,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,30,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",2.164561,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,507,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",2.858204,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,571,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.066579,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,25,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",1.068901,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,183,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.129754,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,474,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.150389,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,105,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.106393,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,64,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.12939,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,491,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.073196,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,246,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.151356,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,249,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.133215,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,102,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.165871,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,556,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.135635,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,592,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.07762,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,357,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.163211,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,210,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.149375,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,166,refund,payment_failure,False,False,"{""category"": ""payment_failure""}",1.174496,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,138,account,account,True,False,"{""category"": ""account""}",1.069412,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,196,refund,refund,True,False,"{""category"": ""refund""}",1.049297,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,77,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.167774,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,177,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.149979,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,330,refund,refund,True,False,"{""category"": ""refund""}",1.103596,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,537,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.17824,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,549,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.1235,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,71,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.208878,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,562,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.115323,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,590,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.155588,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,82,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.15757,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,317,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.081394,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,305,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.088035,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,7,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.044024,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,424,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.096677,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,375,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.179374,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,430,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.716887,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,538,account,account,True,False,"{""category"": ""account""}",1.062263,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,313,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.110992,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,239,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.109122,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,560,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.153492,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,433,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.12329,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,287,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.137241,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,427,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.15395,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,599,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",1.130367,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,362,account,account,True,False,"{""category"": ""account""}",1.073334,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,74,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.122986,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,40,account,account,True,False,"{""category"": ""account""}",1.06663,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,156,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.166807,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,219,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.720236,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,371,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.730398,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,211,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.127259,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,236,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.170761,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,547,account,wrong_item,False,False,"{""category"": ""wrong_item""}",1.135548,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,61,payment_failure,wrong_item,False,False,"{""category"": ""wrong_item""}",1.163291,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,301,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",1.69447,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+zero_shot,260,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.069907,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,281,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.13939,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,229,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.061233,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,12,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.161629,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,413,delivery_delay,wrong_item,False,False,"{""category"": ""wrong_item""}",1.136841,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+zero_shot,84,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.173801,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,111,account,account,True,False,"{""category"": ""account""}",1.743334,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,420,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.43413,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,566,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.821162,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,78,refund,refund,True,False,"{""category"": ""refund""}",1.736522,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,182,refund,refund,True,False,"{""category"": ""refund""}",1.623756,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,285,account,account,True,False,"{""category"": ""account""}",1.756052,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,11,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.736918,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,470,refund,refund,True,False,"{""category"": ""refund""}",1.626355,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,79,refund,refund,True,False,"{""category"": ""refund""}",1.684873,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,350,account,account,True,False,"{""category"": ""account""}",1.608582,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,56,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.785303,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,119,account,account,True,False,"{""category"": ""account""}",1.656006,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,110,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.782859,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,589,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",1.876052,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,370,refund,refund,True,False,"{""category"": ""refund""}",1.64767,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,235,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.773838,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,31,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.839368,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,213,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.775383,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,185,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.172277,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,87,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.842273,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,3,refund,refund,True,False,"{""category"": ""refund""}",1.776282,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,588,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.865431,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,536,account,account,True,False,"{""category"": ""account""}",1.769087,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,597,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.17945,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,369,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.809716,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,540,account,account,True,False,"{""category"": ""account""}",1.722641,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,73,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.764602,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,136,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.835281,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,557,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.876425,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,438,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.518232,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,596,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.715408,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,164,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.71529,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,83,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.353914,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,258,refund,refund,True,False,"{""category"": ""refund""}",1.697512,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,193,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.763838,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,454,payment_failure,payment_failure,True,False,"```json
+{
+  ""category"": ""payment_failure""
+}
+```",2.395959,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,133,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.846002,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,516,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.827555,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,442,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.78647,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,276,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.798927,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,365,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.754374,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,30,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.792632,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,507,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.847831,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,571,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.803354,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,25,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.77348,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,183,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.786197,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,474,refund,refund,True,False,"{""category"": ""refund""}",1.638453,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,105,account,account,True,False,"{""category"": ""account""}",1.580499,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,64,refund,refund,True,False,"{""category"": ""refund""}",1.674818,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,491,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.753145,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,246,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.765009,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,249,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.840992,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,102,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.734269,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,556,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.780515,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,592,refund,refund,True,False,"{""category"": ""refund""}",1.73221,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,357,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.243762,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,210,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.765607,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,166,refund,refund,True,False,"{""category"": ""refund""}",1.650663,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,138,account,account,True,False,"{""category"": ""account""}",1.704241,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,196,refund,refund,True,False,"{""category"": ""refund""}",1.64026,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,77,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.764056,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,177,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.729452,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,330,refund,refund,True,False,"{""category"": ""refund""}",1.73418,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,537,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.7724,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,549,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.73023,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,71,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.851319,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,562,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.822606,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,590,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.403074,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,82,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.86094,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,317,food_quality,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.741892,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,305,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.843778,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,7,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.748172,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,424,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.819809,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,375,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.797172,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,430,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.12349,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,538,account,account,True,False,"{""category"": ""account""}",1.690181,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,313,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.719459,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,239,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.837314,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,560,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.868264,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,433,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.676457,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,287,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.344235,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,427,wrong_item,delivery_delay,False,False,"{""category"": ""delivery_delay""}",1.725238,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,599,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.790106,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,362,account,account,True,False,"{""category"": ""account""}",1.708722,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,74,wrong_item,wrong_item,True,False,"```json
+{
+  ""category"": ""wrong_item""
+}
+```",2.33544,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,40,account,account,True,False,"{""category"": ""account""}",1.773345,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,156,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.83646,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,219,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.085932,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,371,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.141005,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,211,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.83299,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,236,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.797697,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,547,account,payment_failure,False,False,"{""category"": ""payment_failure""}",1.814044,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,61,payment_failure,payment_failure,True,False,"{""category"": ""payment_failure""}",1.737394,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,301,payment_failure,payment_failure,True,False,"```json
+{""category"": ""payment_failure""}
+```",2.094539,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_fenced_json
+few_shot,260,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.76142,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,281,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.622574,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,229,wrong_item,wrong_item,True,False,"{""category"": ""wrong_item""}",1.777629,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,12,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.744083,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,413,delivery_delay,delivery_delay,True,False,"{""category"": ""delivery_delay""}",1.825208,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
+few_shot,84,food_quality,wrong_item,False,False,"{""category"": ""wrong_item""}",1.809068,Qwen/Qwen2.5-0.5B-Instruct,False,True,valid_pure_json
