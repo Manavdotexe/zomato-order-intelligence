@@ -52,15 +52,16 @@ zomato-order-intelligence/
 ├── mlops/               # Monitoring, drift and fairness components
 ├── models/              # Saved model pipelines and model weights
 ├── prompts/             # Ticket triage, RAG and evaluation prompts
-├── reports/             # Part A–E reports and evaluation results
+├── reports/             # Part A–E reports, evaluation CSVs and figures/
 ├── scripts/             # Reproducible execution scripts
-├── src/                 # Reusable feature and retrieval modules
+├── src/                 # Reusable feature, LLM, retrieval and segmentation modules
 ├── tests/               # Automated tests
 │
 ├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
 ├── requirements.txt
+├── requirements-visualization.txt
 └── README.md
 ```
 
@@ -69,14 +70,21 @@ zomato-order-intelligence/
 | Module | Responsibility |
 |---|---|
 | `src/features.py` | Shared feature engineering for saved prediction pipelines |
-| `src/retrieval.py` | Dense, BM25, hybrid and reranking retrieval |
-| `app/main.py` | API routes and serving logic |
+| `src/preprocessing.py` | Shared ETA (29-feature) and tree cancellation (34-feature) preprocessors |
+| `src/llm.py` | Singleton local `Qwen/Qwen2.5-0.5B-Instruct` CPU loader and greedy inference |
+| `src/retrieval.py` | Dense, BM25, hybrid and cross-encoder retrieval |
+| `src/guarded_rag.py` / `src/rag_verifier.py` | Preserved offline guarded RAG prototype and deterministic verifier |
+| `src/llm_judge.py` | Experimental `Qwen/Qwen2.5-0.5B-Instruct` 5-dimension answer judge |
+| `app/main.py` | API routes and policy-grounded serving logic |
+| `app/triage.py` | Prompt-driven ticket triage with strict JSON parsing |
 | `guardrails/input_guard.py` | Prompt-injection checks |
 | `guardrails/content_guard.py` | Harmful-content handling |
 | `guardrails/output_guard.py` | Personal-data masking and link filtering |
 | `mlops/monitoring.py` | Prediction counters, cancellation flag gauge and latency distribution |
-| `mlops/detect_data_drift.py` | Offline input-distribution drift analysis |
-| `scripts/release_gates.py` | Data, model and output release checks |
+| `mlops/monitor_predictions.py` | Summary utility for six-field privacy-safe JSONL logs |
+| `mlops/detect_data_drift.py` / `mlops/drift.py` | Offline KS + PSI input-distribution drift analysis |
+| `scripts/release_gates.py` / `mlops/pipeline_gates.py` | Data, model and output release checks |
+| `mlops/fairness_by_city.py` / `mlops/fairness_confidence_intervals.py` | Five-city fairness audit and bootstrap confidence intervals |
 
 ---
 
@@ -134,7 +142,15 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The requirements file pins package versions. PyTorch is installed using its CPU package index to avoid unnecessary CUDA dependencies.
+The requirements file pins production package versions. PyTorch is installed using its CPU package index to avoid unnecessary CUDA dependencies.
+
+To regenerate Part A and Part C visualisations, install the separate plotting dependency:
+
+```powershell
+python -m pip install -r requirements-visualization.txt
+```
+
+First-time runs of `/support/ask` or retrieval scripts download `sentence-transformers/all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L-6-v2` from Hugging Face Hub; Part D triage and LLM-judge scripts download `Qwen/Qwen2.5-0.5B-Instruct`.
 
 ### Configure the Python module path
 
@@ -188,10 +204,17 @@ python scripts/partA_hypothesis_tests.py
 
 Result: Runs statistical tests and records the corresponding report.
 
-Primary reports:
+```powershell
+python scripts/partA_visualisations.py
+```
+
+Result: Generates Part A EDA figures under `reports/figures/partA/`.
+
+Primary reports and figures:
 - `reports/partA_data_audit.md`
 - `reports/partA_eda.md`
 - `reports/partA_hypothesis_tests.md`
+- `reports/figures/partA/*.png`
 
 ### 5.2 Part B — Predictive Modelling
 
@@ -254,13 +277,14 @@ python scripts/partC_segmentation.py
 python scripts/partC_profiles.py
 python scripts/partC_anomaly.py
 python scripts/partC_recommender.py
+python scripts/partC_visualisations.py
 ```
 
-Result: Produces customer segments, segment profiles, anomaly evaluation and recommendation results.
+Result: Produces customer segments, segment profiles, anomaly evaluation, recommendation results and figures under `reports/figures/partC/`.
 
-Primary report:
-
-`reports/partC_customer_intelligence.md`
+Primary report and figures:
+- `reports/partC_customer_intelligence.md`
+- `reports/figures/partC/*.png`
 
 ### 5.4 Part D — Support Assistant
 
@@ -298,24 +322,34 @@ python scripts/partD_output_guard_eval.py
 
 Result: Evaluates harmful-content handling and output filtering.
 
-Run assistant evaluation:
+Run answer-quality judge evaluations:
 
 ```powershell
 python scripts/partD_judge_eval.py
+python scripts/partD_llm_judge_eval.py
 ```
 
-Result: Produces judge scores and the human-versus-judge comparison.
+Result: `partD_judge_eval.py` produces the deterministic baseline scores and human comparison; `partD_llm_judge_eval.py` runs the experimental `Qwen/Qwen2.5-0.5B-Instruct` five-dimension judge across the 8 human-graded rows.
 
-Primary report:
+Optional preserved experimental generative/guarded RAG scripts (offline only, not promoted to production):
 
-`reports/partD_final_report.md`
+```powershell
+python scripts/partD_rag_pilot.py
+python scripts/partD_guarded_rag.py --mode full --strategy cross_encoder_top1 --save-csv reports/partD_guarded_rag_top1_v2_predictions.csv
+```
+
+Primary reports:
+- `reports/partD_support_assistant.md`
+- `reports/partD_final_report.md`
+- Preserved experimental notes: `reports/partD_rag_pilot_analysis.md`, `reports/partD_guarded_rag_top1_analysis.md`, `reports/partD_guarded_rag_top1_v2_analysis.md`
 
 ### 5.5 Part E — Serving and MLOps
 
-Run release gates:
+Run release gates (or via the `mlops/pipeline_gates.py` wrapper):
 
 ```powershell
 python scripts/release_gates.py
+python mlops/pipeline_gates.py
 ```
 
 Result: Evaluates data-quality, model-quality and prediction-output gates. The deliberate failure case is run separately:
@@ -326,23 +360,33 @@ python scripts/release_gates.py --simulate-failure
 
 Result: Simulates an invalid ETA output and exits with a non-zero status when the output gate fails.
 
-Run monitoring verification:
+Run monitoring verification and prediction-log summary:
 
 ```powershell
 python -m scripts.partE_monitoring_test
+python mlops/monitor_predictions.py
 ```
 
-Result: Sends 200 simulated requests through the FastAPI test client and records latency, request metrics and sample prediction logs.
+Result: Sends 200 simulated requests through the FastAPI test client and summarises latency, endpoint counts and cancellation flag rates from the six-field privacy-safe `logs/predictions.jsonl` log.
 
-Run the offline drift analysis:
+Run the offline drift analysis (or via the `mlops/drift.py` wrapper):
 
 ```powershell
 python -m mlops.detect_data_drift
+python mlops/drift.py
 ```
 
 Result: Compares reference training data with the held-out test data and generates drift metrics and a report. This is an offline comparison, not a live production traffic monitor.
 
+Run the five-city fairness audit and bootstrap CIs:
+
+```powershell
+python mlops/fairness_by_city.py
+python mlops/fairness_confidence_intervals.py
+```
+
 Primary reports:
+- `reports/partE_serving_and_responsible_ai.md`
 - `reports/partE_release_gates.md`
 - `reports/partE_monitoring_verification.md`
 - `reports/partE_drift_report.md`
@@ -389,19 +433,19 @@ The MLP was evaluated as an experimental challenger. It achieved test PR-AUC 0.2
 
 ### Customer intelligence
 
-The project includes:
-- K-means customer segmentation.
-- PCA-based segment visualisation and analysis.
-- Statistical anomaly detection and Isolation Forest.
-- Item-based collaborative filtering.
+- **Segmentation (`K=3` selected from `K=2..7`):** WCSS drops from `3587.043` (`K=2`) to `900.643` (`K=3`), and the Dunn Index peaks at `0.334182` across three behavioural segments (`338` Late-Night Premium, `842` Low-Frequency Budget, `620` Promotion-Responsive Regulars); `PC1–PC3` explain `97.24%` of variance.
+- **Anomaly detection (`120` ground-truth anomalies in `11,960` orders):** Z-score (`|z| > 3` on `order_value_inr`) achieved `F1 = 1.0000`, Isolation Forest (`contamination=0.01`) `F1 = 0.9750`, and IQR (`1.5×IQR`) `F1 = 0.8696`.
+- **Recommendations:** Item-based collaborative filtering achieved test RMSE `1.005450` vs. global-mean baseline `1.175105` (`14.44%` reduction; matrix sparsity `91.7832%`).
 
-See `reports/partC_customer_intelligence.md` for detailed results.
+See `reports/partC_customer_intelligence.md` for detailed results and figures.
 
-### Support retrieval
+### Support assistant & evaluation
 
-The support assistant compares dense retrieval, BM25, Reciprocal Rank Fusion and cross-encoder reranking.
-
-The current implementation uses retrieved policy text rather than a live generative LLM. Its results should be interpreted as policy retrieval and grounded-response evaluation, not proof of a fully generative production chatbot.
+- **Ticket triage (`Qwen/Qwen2.5-0.5B-Instruct`, `100` disjoint tickets):** Zero-shot accuracy **`43.0%`** (Macro F1 `0.3342`); six-example few-shot accuracy **`82.0%`** (Macro F1 `0.7474`), with `0/100` invalid JSON responses in both modes and `0/15` recall on `food_quality`.
+- **Policy retrieval (`16` golden queries, `18` policies):** Hybrid RRF (`k=60`) + Cross-Encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) achieved **`Hit@3 = 0.8750`**, **`MRR = 0.8631`**, and **`13/16` (`81.25%`) Top-1 exact policy accuracy**, outperforming Hybrid RRF Top-1 (`11/16`) and Dense-only (`12/16`, `MRR = 0.8104`).
+- **Production `/support/ask`:** Uses deterministic Hybrid RRF + Cross-Encoder retrieval, dense similarity gate `0.25` (`21/24 = 87.50%` combined; `16/16` golden pass gate, `5/8` OOS refused, `3/4` near-OOS false accepts), verbatim single-policy text extraction (`generative_llm: False`), single supporting source attribution, and input/content/output guardrails.
+- **Answer judging (`n=8` human accuracy grades):** Deterministic judge baseline (`MAE = 0.500`, `87.5%` within-1; `16`-row accuracy mean `4.25`); experimental `Qwen/Qwen2.5-0.5B-Instruct` judge (`MAE = 0.750`, `87.5%` within-1) exhibited strong halo scoring (`[5,5,5,5,5]` on `7/8` rows) and is unsuitable as an automated production judge; human scores cover accuracy only.
+- **Preserved offline experimental RAG (`Qwen/Qwen2.5-0.5B-Instruct`):** Phase 4.2 pilot (`6/16` provisional accuracy) and Phase 4.3D guarded RAG (`3/16 = 18.75%` golden pass rate, `5/16` raw contradictions, `19.96s` mean latency) are explicitly **not production-ready** and are kept offline only. See `reports/partD_support_assistant.md`.
 
 ---
 
@@ -486,6 +530,23 @@ Invoke-RestMethod -Method Post `
     -Body $body
 ```
 
+Valid `OrderRequest` fields: `restaurant_id > 0`, ISO-8601 `order_ts`, non-empty `city` and `payment_mode`, `items >= 1`, `order_value_inr >= 0`, `distance_km >= 0`, `weather` in `{"clear", "rain", "heavy_rain"}`, and `promo_used` in `{0, 1}`.
+
+### Example support request
+
+First `/support/ask` request lazily loads ChromaDB plus Hugging Face `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L-6-v2` (downloading weights if not already cached):
+
+```powershell
+$supportBody = @{
+    question = "What happens if I receive the wrong food item?"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+    -Uri http://127.0.0.1:8000/support/ask `
+    -ContentType "application/json" `
+    -Body $supportBody
+```
+
 ---
 
 ## 8. Docker Deployment
@@ -504,33 +565,36 @@ Run the container:
 docker run --name zomato-order-intelligence-api -p 8000:8000 zomato-order-intelligence:1.0.0
 ```
 
-Verify the health endpoint in another terminal:
+Verify the health endpoint and Docker container health status in another terminal:
 
 ```powershell
 Invoke-RestMethod http://localhost:8000/health
+docker inspect --format "{{.State.Health.Status}}" zomato-order-intelligence-api
 ```
 
-The image includes the application, model artifacts and the ChromaDB store used by the support endpoint. Initial model and dependency downloads may require internet access during setup or image build, depending on the available local cache.
+The image includes the application (`app/`, `src/`, `mlops/`, `guardrails/`), saved model artifacts (`models/`), required reference data (`data/restaurants.csv`, `data/help_center.json`), and the persisted ChromaDB store (`chroma_store/`), plus a built-in `HEALTHCHECK` against `/health`. Offline/experimental `prompts/` are excluded because `/support/ask` serves policy-grounded retrieval responses without a generative LLM. Python dependencies install during `docker build`, whereas the Hugging Face embedding (`sentence-transformers/all-MiniLM-L6-v2`) and cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) models are not baked into the image and download on the first `/support/ask` request unless cached or mounted at runtime.
+
+> **Verification note:** `Dockerfile` static hardening and `HEALTHCHECK` configuration were reviewed locally, but live `docker build`, container startup, and runtime `State.Health.Status` remain **UNVERIFIED** on this Windows host because Docker Desktop's Linux engine daemon (`dockerDesktopLinuxEngine`) was unavailable.
 
 ---
 
 ## 9. Testing and Verification
 
-Run the automated test suite:
+Run the automated test suite from the repository root:
 
 ```powershell
-pytest -q
+python -m pytest -q
 ```
 
-Result: Executes the project's unit and integration tests.
+Result: Executes the project's 109 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates.
 
-Run the API verification script when available:
+Run the standalone API parity verification script directly from the repository root (no manual `PYTHONPATH` required):
 
 ```powershell
 python tests/api_checks.py
 ```
 
-Result: Checks endpoint responses, request validation, API/offline prediction equivalence and support-input refusal.
+Result: Verifies unrounded ETA and cancellation-probability parity (`rtol=0`, `atol=1e-9`) and threshold `0.58` flag consistency across five non-null rows from `data/test.csv`.
 
 The release-gate and monitoring scripts provide additional verification of model outputs and service behaviour.
 
@@ -563,10 +627,10 @@ The drift workflow compares a reference dataset with a comparison dataset using 
 ### Responsible AI
 
 The project documents:
-- City-level fairness metrics and limitations.
-- Data-field privacy classification.
-- Model cards and model-selection decisions.
-- Risk register and human-oversight recommendations.
+- Five-city fairness metrics (`Selection Ratio = 0.6955 < 0.80` flagged; `DPD = 0.0603`; `EOD = 0.1964`) with 2,000-resample bootstrap CIs and group-level limitations.
+- Data-field privacy classification and identifier-free log minimisation.
+- Model cards (`eta`, `cancel_risk`, `mlp_challenger`) and three formal model-selection decision records.
+- Risk register (`R01–R10`) and three-band human-oversight policy (`<0.30` Low, `0.30–<0.58` Medium proactive confirmation, `>=0.58` High human support call).
 - Limits of synthetic data and the need for real-world validation.
 
 Cancellation-risk predictions are decision-support signals. They must not independently trigger order cancellation, refund denial, customer restrictions or rider penalties.
@@ -582,18 +646,19 @@ Cancellation-risk predictions are decision-support signals. They must not indepe
 | Cancellation model | XGBoost classifier pipeline |
 | Neural challenger | PyTorch MLP |
 | Feature engineering | Shared `build_features` function |
-| Dense embeddings | Sentence Transformers MiniLM |
+| Dense embeddings | Sentence Transformers MiniLM (`all-MiniLM-L6-v2`) |
 | Vector database | Persistent ChromaDB |
 | Keyword retrieval | BM25 |
-| Hybrid retrieval | Reciprocal Rank Fusion |
-| Reranking | Local cross-encoder |
-| Generative LLM | Not enabled; grounded answer stub returns retrieved policy text |
+| Hybrid retrieval | Reciprocal Rank Fusion (`k=60`) |
+| Reranking | Local cross-encoder (`ms-marco-MiniLM-L-6-v2`) |
+| Support answer serving | Deterministic verbatim policy extraction (`generative_llm: False`) with similarity gate and safety guards |
+| Local generative LLM (`0.5B`) | `Qwen/Qwen2.5-0.5B-Instruct` CPU singleton for ticket triage (`app/triage.py`), experimental judge (`src/llm_judge.py`), and preserved offline RAG prototypes (`src/guarded_rag.py`) |
 | API | FastAPI and Uvicorn |
-| Monitoring | Local JSONL logs and in-process metrics |
-| Containerisation | Docker |
-| Drift evaluation | Offline train/test comparison |
+| Monitoring | Local six-field JSONL logs (`mlops/monitor_predictions.py`) and in-process metrics (`mlops/monitoring.py`) |
+| Containerisation | Docker (hardened `Dockerfile`; runtime build/healthcheck unverified without Docker daemon) |
+| Drift evaluation | Offline train/test KS + PSI comparison (`mlops/detect_data_drift.py` / `mlops/drift.py`) |
 
-The embedding and reranking models run locally after their initial downloads. The support assistant does not depend on a paid hosted generative LLM API.
+All local models run on CPU after initial Hugging Face downloads without paid external LLM API keys.
 
 ---
 
@@ -601,10 +666,12 @@ The embedding and reranking models run locally after their initial downloads. Th
 
 - The dataset is synthetic and cannot establish real-world operational performance.
 - The support policies are fictional and are not official Zomato policies.
-- The support implementation retrieves policy text and does not use a live generative LLM.
-- City-level fairness comparisons are limited by synthetic data and the absence of protected demographic attributes.
-- Offline drift results do not establish how the service will behave under live production traffic.
-- Model thresholds and assumed business costs require validation with real operational stakeholders before deployment.
+- Production `/support/ask` serves verbatim retrieved policy text (`generative_llm: False`); preserved offline `Qwen/Qwen2.5-0.5B-Instruct` guarded RAG (`18.75%` golden pass rate) and `0.5B` LLM-as-a-judge (`MAE 0.750` with strong halo scoring across `n=8` accuracy grades) are explicitly **not production-ready**, and `0.5B` triage scored `0/15` on `food_quality`.
+- `3/4` near-domain out-of-scope questions cleared the `0.25` dense similarity threshold, and `3/16` golden queries had top-1 policy mismatches (`Q01`, `Q03`, `Q05`).
+- Five-city fairness audit flags `Selection Ratio = 0.6955 < 0.80` (`Mumbai` `0.1981` vs. `Delhi` `0.1378`) and lacks protected demographic attributes.
+- Offline drift results do not establish live production traffic behaviour, and privacy-safe JSONL logs omit raw features.
+- Model thresholds (`0.58`) and assumed business costs (`₹120 / ₹15`) require validation with real operational stakeholders before deployment.
+- Live Docker container build, startup, `HEALTHCHECK`, and container-network Hugging Face download remain **UNVERIFIED** while the Docker Desktop Linux engine is unavailable on the host.
 - Human oversight is required for consequential operational decisions.
 
 ---

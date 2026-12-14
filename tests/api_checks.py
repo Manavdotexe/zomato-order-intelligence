@@ -1,5 +1,10 @@
 
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
@@ -12,7 +17,6 @@ from app.main import (
     CANCEL_THRESHOLD,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 TEST_DATA_PATH = ROOT / "data" / "test.csv"
 TOLERANCE = 1e-9
 

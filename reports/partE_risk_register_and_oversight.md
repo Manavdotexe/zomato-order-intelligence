@@ -13,33 +13,103 @@
 | R07 | Incorrect or unsupported policy answer | A customer could receive inaccurate information about refunds or delivery issues. | Use retrieval-grounded responses, a similarity threshold, source references, and refusal when evidence is insufficient. | Medium |
 | R08 | Service or model failure | Prediction or support endpoints may become unavailable or return errors. | Use health checks, structured logs, error counters, latency monitoring, and generic failure responses. | Medium |
 | R09 | Synthetic-data limitations | Test performance may not represent real operational performance. | Clearly disclose synthetic data. Validate on representative real-world data before deployment. | High |
-| R10 | Unreviewed automated decisions | A model prediction could lead to unfair or inappropriate customer treatment. | Do not automatically cancel orders, issue refunds, penalize riders, or restrict customers based solely on model output. Require human review. | High |
+| R10 | Unreviewed automated decisions | A model prediction could lead to unfair or inappropriate customer treatment. | Do not automatically cancel orders, issue refunds, penalise riders, or restrict customers based solely on model output. Require human review. | High |
 
 Risk ratings are qualitative project assessments, not statistically calibrated probabilities.
 
 ## 2. Human Oversight Policy — Cancellation Risk
 
-The cancellation model produces a probability between 0 and 1. The existing classification threshold is 0.58, selected through five-fold stratified out-of-fold training predictions from the canonical 34-feature pipeline using assumed false-negative and false-positive costs.
+The cancellation model produces a probability between 0 and 1.
 
-The following probability bands are provisional operational guidance for the capstone. They are not independently validated business thresholds.
+The selected classification threshold is **0.58**, chosen using five-fold stratified out-of-fold training predictions from the canonical 34-feature XGBoost pipeline and the assumed false-negative and false-positive costs.
 
-| Risk band | Probability | Suggested handling |
-|---|---:|---|
-| Low | Below 0.30 | No cancellation-risk escalation. Continue normal order monitoring. |
-| Medium | 0.30 to below 0.58 | Keep under normal monitoring. A staff member may review if other operational warning signs exist. |
-| High | 0.58 or above | Flag for human review. Check order status and relevant operational context before taking action. |
+The following three risk bands use evaluated thresholds from the Part B cost sweep:
 
-### Required human review
+- **0.30:** lower triage boundary for identifying orders that may need proactive attention.
+- **0.58:** selected cancellation decision threshold, which produced the lowest observed cost in the evaluated sweep.
+
+### 2.1 Risk-band thresholds and actions
+
+| Risk band | Cancellation probability | Operational action |
+|---|---|---|
+| Low | Below 0.30 | No additional action. Continue normal order processing. |
+| Medium | 0.30 to below 0.58 | Send a proactive order-confirmation message to the customer. |
+| High | 0.58 or above | Escalate to human support for a support call and review. |
+
+These bands are an operational proposal for human oversight, not proof that an intervention will prevent cancellation.
+
+### 2.2 Expected order volumes
+
+The estimates below are derived from 9,568 out-of-fold training predictions from the canonical 34-feature pipeline.
+
+| Risk band | Orders in OOF data | Expected orders per 1,000 | Share |
+|---|---:|---:|---:|
+| Low | 5,787 | 605 | 60.48% |
+| Medium | 2,458 | 257 | 25.69% |
+| High | 1,323 | 138 | 13.83% |
+| **Total** | **9,568** | **1,000** | **100%** |
+
+Volumes are estimates based on the training out-of-fold score distribution. Actual production volumes may differ.
+
+### 2.3 Cost implications
+
+The Part B cost function assigns:
+
+- False negative (missed cancellation): INR 120.
+- False positive (unnecessary intervention): INR 15.
+
+At the selected 0.58 threshold, the confusion outcomes can be decomposed across the three probability bands:
+
+| Risk band | Actual cancellations | Non-cancellations | Model cost contribution |
+|---|---:|---:|---:|
+| Low | 192 missed cancellations | 5,595 correctly left unflagged | INR 23,040 |
+| Medium | 170 missed cancellations at the 0.58 threshold | 2,288 correctly left unflagged | INR 20,400 |
+| High | 264 correctly flagged cancellations | 1,059 false-positive flags | INR 15,885 |
+| **Total** | **626** | **8,942** | **INR 59,325** |
+
+The total corresponds to INR 6,200.36 per 1,000 orders at threshold 0.58.
+
+For comparison, threshold 0.30 produces a total model cost of INR 73,245, or INR 7,655.20 per 1,000 orders. This is higher than the selected 0.58 threshold under the project's assumed cost function.
+
+The medium band is treated as an operational confirmation-message tier rather than an automatic cancellation decision. Its 170 observed cancellations and 2,288 non-cancellations describe model outcomes in that score range; they do not establish how many cancellations a message would prevent.
+
+The cost function does not include the operating cost of messages or support calls, nor does it measure the effectiveness of those interventions.
+
+### 2.4 Required human review
 
 For high-risk predictions, an authorised staff member should:
 
 1. Verify the current order status and available operational information.
-2. Check whether there are independent warning signs, such as preparation or delivery delays.
-3. Decide whether a customer or restaurant contact is appropriate.
+2. Check for independent warning signs, such as preparation or delivery delays.
+3. Decide whether customer or restaurant contact is appropriate.
 4. Record the review outcome where operational logging is available.
 5. Avoid taking adverse action based only on the model probability.
 
-### Prohibited automatic actions
+### 2.5 Human oversight and safeguards
+
+- High-risk predictions must trigger human review rather than automatic cancellation, refund or account action.
+- Support staff should verify the order context before contacting the customer.
+- Medium-risk messages should be neutral, informative and non-coercive.
+- Customers must retain the ability to respond or contact support.
+- Low-risk orders continue through normal processing; low risk does not guarantee that cancellation will not occur.
+- Staff should be able to override model recommendations and record the reason.
+- Model predictions should not be used as the sole basis for denying service or applying penalties.
+
+### 2.6 Limitations and monitoring
+
+The expected volumes and cost figures are calculated from synthetic data and out-of-fold predictions. They are not production forecasts.
+
+The project does not measure:
+- The cost of a human support call.
+- The delivery or operating cost of a confirmation message.
+- The effectiveness of either intervention in preventing cancellations.
+- The additional workload or response capacity required from support staff.
+
+Before deployment, these actions should be tested through a controlled evaluation. Monitor intervention rates, customer responses, cancellation outcomes, false-positive workload and performance across cities. Review thresholds if the data distribution, model performance or intervention costs change.
+
+Human review remains necessary for consequential decisions.
+
+### 2.7 Prohibited automatic actions
 
 The cancellation-risk score must not independently:
 
@@ -71,7 +141,7 @@ ETA predictions are estimates, not guarantees.
 
 ## 5. Fairness and Privacy Controls
 
-### Fairness
+### 5.1 Fairness
 
 The fairness audit evaluates ETA error and cancellation classification performance across five cities.
 
@@ -85,7 +155,7 @@ Limitations:
 
 Before real-world deployment, conduct a fairness assessment using representative and lawfully collected data, with appropriate stakeholder review.
 
-### Privacy
+### 5.2 Privacy
 
 The project distinguishes:
 - **Direct or linkable identifiers:** order IDs and customer IDs.
