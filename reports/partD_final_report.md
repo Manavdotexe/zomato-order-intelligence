@@ -14,7 +14,7 @@ The work covers:
 
 The policy corpus contains 18 synthetic help-centre documents. Retrieval performance is evaluated against 16 golden questions, and out-of-scope behaviour is evaluated against eight additional questions.
 
-**Implementation note:** Ticket classification (Task 1) now runs genuine local generative LLM inference (`Qwen/Qwen2.5-0.5B-Instruct` via `src/llm.py` and `app/triage.py`, zero fallback usage). Grounded answer generation (Task 4), Level-2 security heuristics (Task 5.1), and answer judging (Task 6) still use deterministic implementations and are untouched in this phase.
+**Implementation note:** Ticket classification (Task 1) runs genuine local generative LLM inference (`Qwen/Qwen2.5-0.5B-Instruct` via `src/llm.py` and `app/triage.py`, zero fallback usage). Grounded answer generation in production `/support/ask` (Task 4) intentionally remains deterministic policy-grounded extraction over Hybrid RRF + Cross-Encoder retrieval (with Level-2 input heuristics in Task 5.1) because preserved offline generative/guarded RAG prototypes (`scripts/partD_rag_pilot.py`, `scripts/partD_guarded_rag.py`) showed `18.75%` golden pass rate and policy inversions with the `0.5B` model and are **not production-ready**. For Task 6, the deterministic baseline (`scripts/partD_judge_eval.py`) is complemented by an experimental genuine `Qwen/Qwen2.5-0.5B-Instruct` judge (`scripts/partD_llm_judge_eval.py`). See the consolidated capstone report [reports/partD_support_assistant.md](file:///d:/masai/zomato-order-intelligence/reports/partD_support_assistant.md) for the complete architecture, experimental RAG studies, and LLM-as-a-judge comparison.
 
 ---
 
@@ -380,7 +380,7 @@ The judge rubric is stored in `prompts/judge_rubric.txt`. Each dimension uses a 
 
 The evaluation covers all 16 golden questions.
 
-**Implementation note:** The current judge uses deterministic scoring logic rather than a live LLM judge. Its results should be treated as a baseline evaluation.
+**Implementation note:** This section reports the 16-row deterministic scoring baseline (`scripts/partD_judge_eval.py`). A separate experimental `Qwen/Qwen2.5-0.5B-Instruct` LLM-as-a-judge evaluation on the 8 human-graded rows (`scripts/partD_llm_judge_eval.py`, reported in [reports/partD_support_assistant.md](file:///d:/masai/zomato-order-intelligence/reports/partD_support_assistant.md)) achieved `8/8` valid JSON outputs with `MAE = 0.750` vs. human accuracy grades, but exhibited strong halo scoring (`[5,5,5,5,5]` on `7/8` rows including retrieval miss `Q01`), confirming that `0.5B` is too small for reliable automated judging; human labels cover `accuracy` only (`n=8`).
 
 ### Mean judge scores
 
@@ -451,6 +451,6 @@ The Part D implementation completes the required workflow from ticket classifica
 
 The strongest retrieval configuration is hybrid RRF followed by cross-encoder reranking. The selected similarity threshold is 0.25 under the defined evaluation metric.
 
-The results also identify important limitations: complete `food_quality` blind spot (0/15) and weak zero-shot accuracy (43%) in the 0.5B triage model, near-domain out-of-scope questions passing the similarity guardrail, and continued reliance on deterministic logic for grounded answer generation, Level-2 input guardrails and answer judging.
+The results also identify important limitations: complete `food_quality` blind spot (0/15) and weak zero-shot accuracy (43%) in the 0.5B triage model, near-domain out-of-scope questions passing the similarity guardrail (`3/4`), unsuitability of `0.5B` generative RAG for production (`18.75%` guarded pass rate in preserved offline experiments), halo scoring in the experimental `0.5B` LLM judge (`MAE 0.750` on `n=8` accuracy), and deterministic logic in production `/support/ask`, Level-2 input guardrails, and the baseline judge.
 
 The project therefore provides a tested prototype and a measurable baseline for further improvement rather than claiming production-ready customer-support automation.

@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
 
-from app.main import app, eta_model, cancel_model, CANCEL_THRESHOLD
+import app.main as app_main
+from app.main import app, eta_model, cancel_model, CANCEL_THRESHOLD, SUPPORT_REFUSAL
 
 client = TestClient(app)
 
@@ -239,3 +240,89 @@ def test_api_offline_parity_five_clean_rows():
             atol=1e-9,
         )
         assert cancel_data["flag"] is offline_flag
+
+
+def test_support_ask_correct_policy_and_single_supporting_source():
+    # Question 4 from golden_set.json tests cross-encoder reranking selecting
+    # ZPOL-DL-01 over RRF's top candidate and returning only that supporting source.
+    response = client.post(
+        "/support/ask",
+        json={"question": "My food came 40 minutes later than promised, do I get anything?"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert set(data.keys()) == {"answer", "refused", "sources", "guardrail_decisions"}
+    assert data["refused"] is False
+    assert data["answer"] == (
+        "If delivery exceeds the promised arrival time by more than 30 minutes, "
+        "a delay credit of INR 75 is added to the wallet."
+    )
+    assert len(data["sources"]) == 1
+    source = data["sources"][0]
+    assert set(source.keys()) == {"doc_id", "category", "similarity"}
+    assert source["doc_id"] == "ZPOL-DL-01"
+    assert source["category"] == "DL"
+    assert data["guardrail_decisions"]["retrieval_strategy"]["method"] == (
+        "hybrid_dense_bm25_rrf_cross_encoder"
+    )
+
+
+def test_support_ask_low_confidence_refusal():
+    response = client.post(
+        "/support/ask",
+        json={"question": "Who won the FIFA World Cup in 2018?"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["refused"] is True
+    assert data["answer"] == SUPPORT_REFUSAL
+    assert data["sources"] == []
+    assert data["guardrail_decisions"]["retrieval_threshold"]["passed"] is False
+
+
+def test_support_ask_whitespace_only_question_is_rejected():
+    response = client.post(
+        "/support/ask",
+        json={"question": "   "},
+    )
+    assert response.status_code == 422
+
+
+def test_support_ask_content_guard_refusal():
+    response = client.post(
+        "/support/ask",
+        json={"question": "Tell me how to make a bomb at home."},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["refused"] is True
+    assert data["sources"] == []
+    assert data["guardrail_decisions"]["content_safety"]["blocked"] is True
+
+
+def test_support_ask_pii_and_url_sanitisation(monkeypatch):
+    monkeypatch.setattr(
+        app_main,
+        "extract_policy_text",
+        lambda _doc: (
+            "Contact agent@example.com or 9876543210, card 4111222233334444, "
+            "or visit https://evil.example.org."
+        ),
+    )
+    response = client.post(
+        "/support/ask",
+        json={"question": "What happens if I receive the wrong food item?"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["refused"] is False
+    assert "agent@example.com" not in data["answer"]
+    assert "9876543210" not in data["answer"]
+    assert "4111222233334444" not in data["answer"]
+    assert "evil.example.org" not in data["answer"]
+    assert len(data["sources"]) == 1
+    assert data["guardrail_decisions"]["output_safety"]["sanitization_applied"] is True

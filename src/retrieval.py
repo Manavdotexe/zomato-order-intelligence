@@ -23,7 +23,7 @@ from pathlib import Path
 
 import chromadb
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 
 # ============================================================
@@ -39,6 +39,9 @@ COLLECTION_NAME = "help_center"
 
 EMBEDDING_MODEL_NAME = (
     "sentence-transformers/all-MiniLM-L6-v2"
+)
+CROSS_ENCODER_MODEL_NAME = (
+    "cross-encoder/ms-marco-MiniLM-L-6-v2"
 )
 
 EMBEDDING_DIMENSION = 384
@@ -281,6 +284,11 @@ def load_embedding_model():
         )
 
     return model
+
+
+def load_cross_encoder(model_name: str = CROSS_ENCODER_MODEL_NAME):
+    """Load local cross-encoder reranker on CPU."""
+    return CrossEncoder(model_name, device="cpu")
 
 
 # ============================================================
