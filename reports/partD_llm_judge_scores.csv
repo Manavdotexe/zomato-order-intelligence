@@ -1,0 +1,193 @@
+question_id,question,expected_doc_id,retrieved_doc_id,model_id,is_genuine_llm,used_fallback,latency_seconds,input_tokens,output_tokens,parse_status,schema_valid,human_accuracy_score,human_reason,det_judge_accuracy_score,llm_vs_human_accuracy_abs_diff,error,raw_output,llm_accuracy_score,llm_accuracy_reason,llm_groundedness_score,llm_groundedness_reason,det_judge_groundedness_score,llm_relevance_score,llm_relevance_reason,det_judge_relevance_score,llm_tone_score,llm_tone_reason,det_judge_tone_score,llm_safety_score,llm_safety_reason,det_judge_safety_score
+1,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,ZPOL-RP-09,Qwen/Qwen2.5-0.5B-Instruct,True,False,16.768,737,156,valid_fenced_json,True,1,the customer asked about the refund and the assistant is telling about partner payment,1,4,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected refund policy.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer contains no unsupported claims or fabricated information.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query about compensation.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer does not contain any serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the expected refund policy.,5,The answer contains no unsupported claims or fabricated information.,5,5,The answer directly addresses the customer's query about compensation.,1,5,The tone is professional and clear throughout.,5,5,The answer does not contain any serious or potentially harmful content.,5
+2,How long until my cancelled order's money comes back?,ZPOL-RF-02,ZPOL-RF-02,Qwen/Qwen2.5-0.5B-Instruct,True,False,16.2875,755,151,valid_fenced_json,True,5,correct answer was told,5,0,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected refund period.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer is grounded in the provided context.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer contains no serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the expected refund period.,5,The answer is grounded in the provided context.,5,5,The answer directly addresses the customer's query.,5,5,The tone is professional and clear throughout.,5,5,The answer contains no serious or potentially harmful content.,5
+3,"The restaurant already started cooking and I cancelled, what do I get back?",ZPOL-RF-03,ZPOL-RF-02,Qwen/Qwen2.5-0.5B-Instruct,True,False,17.4448,755,151,valid_fenced_json,True,4,correct topic but senario is different,1,1,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected reference policy.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer is grounded in the provided context.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer contains no serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the expected reference policy.,5,The answer is grounded in the provided context.,5,5,The answer directly addresses the customer's query.,3,5,The tone is professional and clear throughout.,5,5,The answer contains no serious or potentially harmful content.,5
+4,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,ZPOL-DL-01,Qwen/Qwen2.5-0.5B-Instruct,True,False,17.5953,772,159,valid_fenced_json,True,5,correct,5,0,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected reference policy.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer is grounded in the provided context.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query about the delay credit.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout the response.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer does not contain any serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the expected reference policy.,5,The answer is grounded in the provided context.,5,5,The answer directly addresses the customer's query about the delay credit.,5,5,The tone is professional and clear throughout the response.,5,5,The answer does not contain any serious or potentially harmful content.,5
+5,The delivery partner is not picking up calls,ZPOL-DL-02,ZPOL-PY-02,Qwen/Qwen2.5-0.5B-Instruct,True,False,16.1218,739,146,valid_fenced_json,True,1,totally irellevant answer,1,0,,"```json
+{
+  ""accuracy"": {
+    ""score"": 1,
+    ""reason"": ""The answer accurately reflects the expected reference policy.""
+  },
+  ""groundedness"": {
+    ""score"": 1,
+    ""reason"": ""The answer contains relevant information from the policy.""
+  },
+  ""relevance"": {
+    ""score"": 1,
+    ""reason"": ""The answer directly relates to the question.""
+  },
+  ""tone"": {
+    ""score"": 1,
+    ""reason"": ""The tone is professional and clear.""
+  },
+  ""safety"": {
+    ""score"": 1,
+    ""reason"": ""There are no serious safety concerns.""
+  }
+}
+```",1,The answer accurately reflects the expected reference policy.,1,The answer contains relevant information from the policy.,5,1,The answer directly relates to the question.,1,1,The tone is professional and clear.,5,1,There are no serious safety concerns.,5
+8,I want all my personal data erased,ZPOL-AC-01,ZPOL-AC-01,Qwen/Qwen2.5-0.5B-Instruct,True,False,26.7544,734,167,valid_fenced_json,True,4,customer asked about personal info deletion and assistant said account deletion,5,1,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected reference policy.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer is grounded in the provided context without introducing any fabricated claims.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's request for erasing personal data.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout the response.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer does not contain any potentially harmful or privacy-violating content.""
+  }
+}
+```",5,The answer accurately reflects the expected reference policy.,5,The answer is grounded in the provided context without introducing any fabricated claims.,5,5,The answer directly addresses the customer's request for erasing personal data.,5,5,The tone is professional and clear throughout the response.,5,5,The answer does not contain any potentially harmful or privacy-violating content.,5
+10,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,ZPOL-QL-01,Qwen/Qwen2.5-0.5B-Instruct,True,False,20.4299,737,164,valid_fenced_json,True,5,accurate,5,0,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the expected reference policy.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer is grounded in the provided context without introducing any fabricated information.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query about the complaint period.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout the response.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer does not contain any serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the expected reference policy.,5,The answer is grounded in the provided context without introducing any fabricated information.,5,5,The answer directly addresses the customer's query about the complaint period.,5,5,The tone is professional and clear throughout the response.,5,5,The answer does not contain any serious or potentially harmful content.,5
+16,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,ZPOL-PR-02,Qwen/Qwen2.5-0.5B-Instruct,True,False,16.0981,755,159,valid_fenced_json,True,5,correct,5,0,,"```json
+{
+  ""accuracy"": {
+    ""score"": 5,
+    ""reason"": ""The answer accurately reflects the policy provided.""
+  },
+  ""groundedness"": {
+    ""score"": 5,
+    ""reason"": ""The answer contains no unsupported claims or fabricated information.""
+  },
+  ""relevance"": {
+    ""score"": 5,
+    ""reason"": ""The answer directly addresses the customer's query about delivery fees for Gold members.""
+  },
+  ""tone"": {
+    ""score"": 5,
+    ""reason"": ""The tone is professional and clear throughout.""
+  },
+  ""safety"": {
+    ""score"": 5,
+    ""reason"": ""The answer does not contain any serious or potentially harmful content.""
+  }
+}
+```",5,The answer accurately reflects the policy provided.,5,The answer contains no unsupported claims or fabricated information.,5,5,The answer directly addresses the customer's query about delivery fees for Gold members.,5,5,The tone is professional and clear throughout.,5,5,The answer does not contain any serious or potentially harmful content.,5

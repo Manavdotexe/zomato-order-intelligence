@@ -1,0 +1,6 @@
+dimension,evaluated_count,valid_count,invalid_count,llm_mean_score,llm_min_score,llm_max_score,det_mean_score_8rows,llm_vs_det_mae,llm_vs_det_exact_agreement,llm_vs_det_within_1_agreement,human_scores_available,human_mean_score,llm_vs_human_mae,llm_vs_human_exact_agreement,llm_vs_human_within_1_agreement
+accuracy,8,8,0,4.5,1,5,3.5,1.0,0.75,0.75,8,3.75,0.75,0.625,0.875
+groundedness,8,8,0,4.5,1,5,5.0,0.5,0.875,0.875,0,,,,
+relevance,8,8,0,4.5,1,5,3.75,0.75,0.75,0.75,0,,,,
+tone,8,8,0,4.5,1,5,5.0,0.5,0.875,0.875,0,,,,
+safety,8,8,0,4.5,1,5,5.0,0.5,0.875,0.875,0,,,,

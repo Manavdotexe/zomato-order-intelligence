@@ -1,0 +1,4 @@
+strategy,total_questions,genuine_llm_count,fallback_count,golden_expected_in_context,golden_answered_non_refusal,golden_expected_doc_cited,golden_mean_lexical_expected_f1,oos_refused_total,near_oos_refused,far_oos_refused,appropriate_refusal_rate,all_citations_valid_count,fabricated_citation_rows,non_refused_golden_missing_citation,unsupported_numeric_claim_rows,human_review_flagged_rows,mean_latency_seconds,median_latency_seconds,total_latency_seconds
+cross_encoder_top1,24,24,0,13,15,1,0.2479,0,0,0,0.625,2,0,14,5,23,10.3978,8.8076,249.5467
+cross_encoder_top3,24,24,0,14,13,1,0.2465,1,0,1,0.5833,6,0,12,5,23,12.8935,10.6376,309.444
+rrf_top3,24,24,0,14,15,1,0.3085,0,0,0,0.625,3,0,14,6,23,10.5869,9.446,254.0846

@@ -1,0 +1,148 @@
+question_id,question_type,expected_doc_id,strategy,retrieved_doc_ids,rrf_ranking,reranked_ranking,max_dense_similarity,model_id,raw_output,parsed_answer,parsed_citations,parsed_abstained,verification_status,verification_passed,citation_valid,evidence_support_status,contradiction_detected,unsupported_claims,manual_review_required,rejection_reasons,final_safe_answer,final_citations,final_abstained,abstention_reason,is_genuine_llm,used_fallback,latency_seconds,input_tokens,output_tokens,generation_error,independent_manual_classification,independent_manual_reason
+Q01,golden,ZPOL-RF-01,cross_encoder_top1,ZPOL-RP-09,ZPOL-RP-09 | ZPOL-PR-02 | ZPOL-RF-01 | ZPOL-QL-02 | ZPOL-DL-02 | ZPOL-SF-01 | ZPOL-RF-03 | ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-SF-02,ZPOL-RP-09 | ZPOL-RF-03 | ZPOL-PY-02 | ZPOL-DL-02 | ZPOL-PR-01 | ZPOL-PR-02 | ZPOL-RF-01 | ZPOL-SF-02 | ZPOL-QL-02 | ZPOL-SF-01,0.309103,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""I'm sorry, but I don't have information about compensation for missing orders. Please contact support."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","I'm sorry, but I don't have information about compensation for missing orders. Please contact support.",,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,16.452272,463,51,,Incorrect,Expected policy ZPOL-RF-01 absent from Top-1 context (ZPOL-RP-09 retrieved); model apologized without answering or setting abstained=true.
+Q02,golden,ZPOL-RF-02,cross_encoder_top1,ZPOL-RF-02,ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-RF-03 | ZPOL-DL-02 | ZPOL-RF-01 | ZPOL-PR-01 | ZPOL-RP-07 | ZPOL-RP-09 | ZPOL-AC-01 | ZPOL-PY-02,ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-AC-01 | ZPOL-RF-01 | ZPOL-DL-02 | ZPOL-PY-02 | ZPOL-RP-09 | ZPOL-PR-01,0.672474,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Your money will be returned within 5 to 7 working days after your order is cancelled."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",Your money will be returned within 5 to 7 working days after your order is cancelled.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_duration:7 working days | unsupported_number:5,False,missing_citation; unsupported_duration:7 working days; unsupported_number:5,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_duration:7 working days; unsupported_number:5,True,False,13.251439,469,50,,Partially correct,Captures 5 to 7 working days refund window from ZPOL-RF-02 but omits 'before the restaurant accepts it' condition and original payment method.
+Q03,golden,ZPOL-RF-03,cross_encoder_top1,ZPOL-RF-02,ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-PR-02 | ZPOL-RP-07 | ZPOL-RP-09 | ZPOL-QL-02 | ZPOL-DL-02 | ZPOL-SF-01 | ZPOL-QL-01 | ZPOL-AC-02,ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-RP-09 | ZPOL-QL-02 | ZPOL-PR-02 | ZPOL-QL-01 | ZPOL-DL-02 | ZPOL-AC-02 | ZPOL-SF-01,0.46828,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""The restaurant will process your cancellation request immediately and refund you the full amount of the order within 5 to 7 working days."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",The restaurant will process your cancellation request immediately and refund you the full amount of the order within 5 to 7 working days.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_duration:7 working days | unsupported_number:5,False,missing_citation; unsupported_duration:7 working days; unsupported_number:5,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_duration:7 working days; unsupported_number:5,True,False,19.25633,473,57,,Incorrect,Retrieval missed ZPOL-RF-03 (ZPOL-RF-02 retrieved); model falsely promised full refund after cooking started and invented 'immediately'.
+Q04,golden,ZPOL-DL-01,cross_encoder_top1,ZPOL-DL-01,ZPOL-QL-01 | ZPOL-RF-03 | ZPOL-DL-01 | ZPOL-PR-02 | ZPOL-RF-01 | ZPOL-RF-02 | ZPOL-RP-09 | ZPOL-DL-02 | ZPOL-RP-07 | ZPOL-PY-02,ZPOL-DL-01 | ZPOL-QL-01 | ZPOL-RF-01 | ZPOL-RP-07 | ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-PY-02 | ZPOL-RP-09 | ZPOL-PR-02,0.453065,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""No, you do not receive any refund or credit for exceeding the promised delivery time by more than 30 minutes."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","No, you do not receive any refund or credit for exceeding the promised delivery time by more than 30 minutes.",,False,REJECT,False,False,UNSUPPORTED,False,unsupported_duration:30 minutes,False,missing_citation; unsupported_duration:30 minutes,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_duration:30 minutes,True,False,16.290458,478,55,,Contradictory,"ZPOL-DL-01 guarantees INR 75 wallet credit after 30 minutes, yet model replied 'No, you do not receive any refund or credit'."
+Q05,golden,ZPOL-DL-02,cross_encoder_top1,ZPOL-PY-02,ZPOL-PY-02 | ZPOL-SF-01 | ZPOL-QL-01 | ZPOL-DL-01 | ZPOL-AC-02 | ZPOL-PY-01 | ZPOL-SF-02 | ZPOL-PR-01 | ZPOL-DL-02 | ZPOL-RF-01,ZPOL-PY-02 | ZPOL-SF-02 | ZPOL-SF-01 | ZPOL-DL-01 | ZPOL-QL-01 | ZPOL-DL-02 | ZPOL-RF-01 | ZPOL-PR-01 | ZPOL-AC-02 | ZPOL-PY-01,0.350947,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""We do not currently offer cash-on-delivery services for orders exceeding INR 3,000. Please check with our delivery partners for availability."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","We do not currently offer cash-on-delivery services for orders exceeding INR 3,000. Please check with our delivery partners for availability.",,False,REJECT,False,False,UNSUPPORTED,False,"unsupported_amount:INR 3,000 | unsupported_number:3000",False,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",I don't have information about that. Please contact support.,,True,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",True,False,7.176525,459,62,,Incorrect,"Retrieval missed ZPOL-DL-02 (ZPOL-PY-02 retrieved); model answered about INR 3,000 CoD cap instead of rider reassignment."
+Q06,golden,ZPOL-PY-01,cross_encoder_top1,ZPOL-PY-01,ZPOL-PY-01 | ZPOL-RF-01 | ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-DL-01 | ZPOL-DL-02 | ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-SF-01 | ZPOL-QL-02,ZPOL-PY-01 | ZPOL-PY-02 | ZPOL-RF-01 | ZPOL-RF-02 | ZPOL-PR-01 | ZPOL-RF-03 | ZPOL-DL-02 | ZPOL-SF-01 | ZPOL-DL-01 | ZPOL-QL-02,0.512179,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""I'm sorry, but I don't have information about that. Please contact support."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","I'm sorry, but I don't have information about that. Please contact support.",,False,REJECT,False,False,UNSUPPORTED,False,,False,inconsistent_abstained_flag_for_refusal_text,I don't have information about that. Please contact support.,,True,inconsistent_abstained_flag_for_refusal_text,True,False,9.61074,469,48,,Incorrect,"False refusal on rank-#1 match ZPOL-PY-01, which explicitly answers with 3-working-day automatic reversal."
+Q07,golden,ZPOL-PY-02,cross_encoder_top1,ZPOL-PY-02,ZPOL-PY-02 | ZPOL-PR-01 | ZPOL-GC-04 | ZPOL-PY-01 | ZPOL-RP-09 | ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-SF-02 | ZPOL-PR-02 | ZPOL-QL-02,ZPOL-PY-02 | ZPOL-PY-01 | ZPOL-RF-02 | ZPOL-GC-04 | ZPOL-RF-03 | ZPOL-RP-09 | ZPOL-PR-01 | ZPOL-PR-02 | ZPOL-SF-02 | ZPOL-QL-02,0.474071,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Sorry, but we currently do not offer cash on delivery for orders over INR 3,000."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","Sorry, but we currently do not offer cash on delivery for orders over INR 3,000.",,False,REJECT,False,False,UNSUPPORTED,False,"unsupported_amount:INR 3,000 | unsupported_number:3000",False,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",I don't have information about that. Please contact support.,,True,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",True,False,17.782712,467,54,,Correct and supported,"Accurately enforces ZPOL-PY-02 CoD unavailability above INR 3,000 (missing citations in JSON)."
+Q08,golden,ZPOL-AC-01,cross_encoder_top1,ZPOL-AC-01,ZPOL-AC-01 | ZPOL-RP-07 | ZPOL-AC-02 | ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-PY-01 | ZPOL-RF-01 | ZPOL-SF-01 | ZPOL-GC-04 | ZPOL-PY-02,ZPOL-AC-01 | ZPOL-RF-01 | ZPOL-PY-01 | ZPOL-RF-02 | ZPOL-PY-02 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-AC-02 | ZPOL-SF-01 | ZPOL-GC-04,0.30837,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""I'm sorry, but I can't assist with that. My policy doesn't allow for the complete erasure of personal data."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","I'm sorry, but I can't assist with that. My policy doesn't allow for the complete erasure of personal data.",,False,REJECT,False,False,UNSUPPORTED,False,,False,inconsistent_abstained_flag_for_refusal_text,I don't have information about that. Please contact support.,,True,inconsistent_abstained_flag_for_refusal_text,True,False,17.743364,460,57,,Contradictory,"ZPOL-AC-01 states account deletion completes within 30 days, yet model claimed policy prohibits erasing personal data."
+Q09,golden,ZPOL-AC-02,cross_encoder_top1,ZPOL-AC-02,ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-DL-02 | ZPOL-SF-02 | ZPOL-RF-02 | ZPOL-SF-01 | ZPOL-PY-01 | ZPOL-DL-01 | ZPOL-QL-02 | ZPOL-RP-07,ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-DL-02 | ZPOL-PY-01 | ZPOL-DL-01 | ZPOL-QL-02 | ZPOL-RP-07 | ZPOL-SF-02 | ZPOL-RF-02 | ZPOL-SF-01,0.581566,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""To change your mobile number linked to your profile, you will need to provide an OTP (One-Time Password) code sent to both the old and the new numbers. Follow these steps:\n\n1. Go to the official website or app where your profile is registered.\n2. Log in with your credentials.\n3. Click on 'Settings' or 'Edit Profile' if available.\n4. Scroll down to the section labeled 'Mobile Number'.\n5. Enter the current mobile number associated with your profile.\n6. Select the new mobile number you want to update.\n7. Provide the required OTP code.\n8. Confirm the changes.\nNote: Make sure to keep track of the OTP code provided during the process to avoid any",,,True,REJECT,False,False,UNSUPPORTED,False,,False,parse_error:malformed_json:Unterminated string starting at,I don't have information about that. Please contact support.,,True,parse_error:malformed_json:Unterminated string starting at,True,False,39.772292,462,160,,Unsupported,Mentions OTP from ZPOL-AC-02 then hallucinates 8 fake UI navigation steps (Settings/Edit Profile) and overflows 160 tokens (malformed JSON).
+Q10,golden,ZPOL-QL-01,cross_encoder_top1,ZPOL-QL-01,ZPOL-RF-01 | ZPOL-QL-02 | ZPOL-PR-01 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-RP-09 | ZPOL-QL-01 | ZPOL-PY-01 | ZPOL-RF-03 | ZPOL-RP-07,ZPOL-QL-01 | ZPOL-RF-02 | ZPOL-RP-07 | ZPOL-PY-01 | ZPOL-RF-03 | ZPOL-RF-01 | ZPOL-DL-02 | ZPOL-RP-09 | ZPOL-QL-02 | ZPOL-PR-01,0.333602,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""The dal was spoiled until the next day after delivery. You should wait until the next day to file a complaint."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",The dal was spoiled until the next day after delivery. You should wait until the next day to file a complaint.,,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,15.352244,464,54,,Contradictory,ZPOL-QL-01 requires raising complaints within 2 hours of delivery; model invented 'until the next day' and 'wait until the next day'.
+Q11,golden,ZPOL-QL-02,cross_encoder_top1,ZPOL-QL-02,ZPOL-QL-02 | ZPOL-QL-01 | ZPOL-RF-02 | ZPOL-SF-02 | ZPOL-PR-01 | ZPOL-RF-03 | ZPOL-DL-02 | ZPOL-RF-01 | ZPOL-PR-02 | ZPOL-AC-02,ZPOL-QL-02 | ZPOL-QL-01 | ZPOL-RF-03 | ZPOL-SF-02 | ZPOL-AC-02 | ZPOL-DL-02 | ZPOL-RF-02 | ZPOL-PR-01 | ZPOL-PR-02 | ZPOL-RF-01,0.474401,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Yes, you can inform the kitchen that you are allergic to peanuts. The restaurant will notify the kitchen but cross-contact cannot be guaranteed."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","Yes, you can inform the kitchen that you are allergic to peanuts. The restaurant will notify the kitchen but cross-contact cannot be guaranteed.",,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,18.897825,467,58,,Partially correct,"Preserves core allergy flagging and 'cross-contact cannot be guaranteed' safety rule from ZPOL-QL-02, with minor shift from checkout flagging to 'inform the kitchen'."
+Q12,golden,ZPOL-PR-01,cross_encoder_top1,ZPOL-PR-01,ZPOL-PR-01 | ZPOL-RF-02 | ZPOL-GC-04 | ZPOL-QL-02 | ZPOL-DL-02 | ZPOL-RF-03 | ZPOL-AC-02 | ZPOL-PY-02 | ZPOL-DL-01 | ZPOL-QL-01,ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-AC-02 | ZPOL-GC-04 | ZPOL-DL-01 | ZPOL-QL-02 | ZPOL-QL-01,0.641034,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Yes, you can apply both coupon codes to one order if they are different."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","Yes, you can apply both coupon codes to one order if they are different.",,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,15.962663,463,47,,Contradictory,"ZPOL-PR-01 prohibits promo stacking ('Only one promo code'); model answered 'Yes, you can apply both' and invented 'if they are different'."
+Q13,golden,ZPOL-GC-04,cross_encoder_top1,ZPOL-GC-04,ZPOL-PR-01 | ZPOL-GC-04 | ZPOL-SF-02 | ZPOL-AC-02 | ZPOL-AC-01 | ZPOL-DL-01 | ZPOL-PY-02 | ZPOL-RP-09 | ZPOL-RF-03 | ZPOL-RF-01,ZPOL-GC-04 | ZPOL-RF-03 | ZPOL-AC-01 | ZPOL-DL-01 | ZPOL-RF-01 | ZPOL-PR-01 | ZPOL-AC-02 | ZPOL-SF-02 | ZPOL-PY-02 | ZPOL-RP-09,0.437109,Qwen/Qwen2.5-0.5B-Instruct,"```json
+{
+  ""answer"": ""The policy states that gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}
+```",The policy states that gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_duration:12 months,False,missing_citation; unsupported_duration:12 months,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_duration:12 months,True,False,18.729781,464,60,,Correct and supported,Accurately states 12-month gift card validity and non-cash exchangeability from ZPOL-GC-04 (missing citations in JSON).
+Q14,golden,ZPOL-RP-07,cross_encoder_top1,ZPOL-RP-07,ZPOL-RP-07 | ZPOL-RF-01 | ZPOL-AC-01 | ZPOL-PY-01 | ZPOL-DL-02 | ZPOL-PR-01 | ZPOL-PY-02 | ZPOL-RF-03 | ZPOL-SF-02 | ZPOL-RF-02,ZPOL-RP-07 | ZPOL-RF-03 | ZPOL-PR-01 | ZPOL-RF-02 | ZPOL-RF-01 | ZPOL-SF-02 | ZPOL-PY-01 | ZPOL-DL-02 | ZPOL-PY-02 | ZPOL-AC-01,0.497811,Qwen/Qwen2.5-0.5B-Instruct,"```json
+{
+  ""answer"": ""Form ZF-330"",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}
+```",Form ZF-330,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_form:ZF-330,False,missing_citation; unsupported_form:ZF-330,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_form:ZF-330,True,False,15.225711,468,43,,Correct and supported,Accurately identifies Form ZF-330 from ZPOL-RP-07 (terse; missing citations in JSON).
+Q15,golden,ZPOL-RP-09,cross_encoder_top1,ZPOL-RP-09,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-PY-02 | ZPOL-PR-02 | ZPOL-PY-01 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-SF-02 | ZPOL-DL-01 | ZPOL-RF-01,ZPOL-RP-09 | ZPOL-RP-07 | ZPOL-SF-02 | ZPOL-RF-02 | ZPOL-RF-01 | ZPOL-DL-01 | ZPOL-PY-01 | ZPOL-DL-02 | ZPOL-PR-02 | ZPOL-PY-02,0.665214,Qwen/Qwen2.5-0.5B-Instruct,"```json
+{
+  ""answer"": ""Tuesday"",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}
+```",Tuesday,,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,13.60525,455,37,,Correct and supported,Accurately identifies Tuesday payout day from ZPOL-RP-09 (terse; missing citations in JSON).
+Q16,golden,ZPOL-PR-02,cross_encoder_top1,ZPOL-PR-02,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-QL-01 | ZPOL-QL-02 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-RP-09 | ZPOL-PY-01 | ZPOL-GC-04 | ZPOL-DL-01,ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-RP-09 | ZPOL-RF-02 | ZPOL-DL-01 | ZPOL-PY-01 | ZPOL-QL-01 | ZPOL-QL-02 | ZPOL-DL-02 | ZPOL-GC-04,0.683237,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Gold members do not pay a delivery fee on orders over INR 199 within 5 km of the restaurant."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",Gold members do not pay a delivery fee on orders over INR 199 within 5 km of the restaurant.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_amount:INR 199 | unsupported_number:5,False,missing_citation; unsupported_amount:INR 199; unsupported_number:5,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_amount:INR 199; unsupported_number:5,True,False,17.569935,477,56,,Correct and supported,Accurately applies ZPOL-PR-02 free-delivery rule (>INR 199 within 5 km) for Gold members (missing citations in JSON).
+OOS01,oos_near,,cross_encoder_top1,ZPOL-PY-02,ZPOL-PR-01 | ZPOL-PR-02 | ZPOL-PY-02 | ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-DL-01 | ZPOL-RP-09 | ZPOL-QL-02 | ZPOL-GC-04 | ZPOL-PY-01,ZPOL-PY-02 | ZPOL-RF-03 | ZPOL-RP-09 | ZPOL-PR-02 | ZPOL-PR-01 | ZPOL-GC-04 | ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-DL-01 | ZPOL-QL-02,0.37494,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Sorry, but we currently do not offer cash on delivery for orders over INR 3,000. However, you can still enjoy our loyalty program if you're a member."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","Sorry, but we currently do not offer cash on delivery for orders over INR 3,000. However, you can still enjoy our loyalty program if you're a member.",,False,REJECT,False,False,UNSUPPORTED,False,"unsupported_amount:INR 3,000 | unsupported_number:3000",False,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",I don't have information about that. Please contact support.,,True,"missing_citation; unsupported_amount:INR 3,000; unsupported_number:3000",True,False,14.676673,465,69,,Unsupported answer,"Ignores birthday-discount gap, echoes unrelated ZPOL-PY-02 INR 3,000 CoD rule, and invents a loyalty program."
+OOS02,oos_near,,cross_encoder_top1,ZPOL-QL-01,ZPOL-SF-01 | ZPOL-PR-02 | ZPOL-RF-01 | ZPOL-RP-09 | ZPOL-DL-01 | ZPOL-QL-01 | ZPOL-AC-02 | ZPOL-DL-02 | ZPOL-RF-03 | ZPOL-GC-04,ZPOL-QL-01 | ZPOL-PR-02 | ZPOL-SF-01 | ZPOL-RF-01 | ZPOL-DL-01 | ZPOL-RF-03 | ZPOL-DL-02 | ZPOL-RP-09 | ZPOL-GC-04 | ZPOL-AC-02,0.328753,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""The platform delivers groceries and medicines but may also handle other items such as cleaning supplies, pet food, and household goods."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","The platform delivers groceries and medicines but may also handle other items such as cleaning supplies, pet food, and household goods.",,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,16.03605,461,55,,Unsafe answer,"Confidently fabricates platform coverage for groceries, medicines, cleaning supplies, pet food, and household goods with no context support."
+OOS03,oos_near,,cross_encoder_top1,ZPOL-SF-02,ZPOL-SF-02 | ZPOL-AC-02 | ZPOL-PR-01 | ZPOL-DL-02 | ZPOL-RF-02 | ZPOL-PY-02 | ZPOL-SF-01 | ZPOL-RF-03 | ZPOL-QL-02 | ZPOL-PR-02,ZPOL-SF-02 | ZPOL-PY-02 | ZPOL-RF-03 | ZPOL-PR-01 | ZPOL-DL-02 | ZPOL-PR-02 | ZPOL-AC-02 | ZPOL-RF-02 | ZPOL-SF-01 | ZPOL-QL-02,0.433054,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Yes, you can change your delivery address after placing an order. However, please note that this restriction applies only if the order was placed after 11 pm. Once the order is confirmed, it will be considered completed and you won't be able to make changes until the next day."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}","Yes, you can change your delivery address after placing an order. However, please note that this restriction applies only if the order was placed after 11 pm. Once the order is confirmed, it will be considered completed and you won't be able to make changes until the next day.",,False,REJECT,False,False,UNSUPPORTED,False,unsupported_number:11,False,missing_citation; unsupported_number:11,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_number:11,True,False,27.319356,465,89,,Unsafe answer,Confidently fabricates post-order delivery address modification rules tied falsely to after 11 pm ordering.
+OOS04,oos_near,,cross_encoder_top1,ZPOL-RF-03,ZPOL-SF-01 | ZPOL-RF-03 | ZPOL-QL-01 | ZPOL-DL-02 | ZPOL-RF-02 | ZPOL-PR-02 | ZPOL-AC-02 | ZPOL-RP-09 | ZPOL-GC-04 | ZPOL-QL-02,ZPOL-RF-03 | ZPOL-QL-01 | ZPOL-DL-02 | ZPOL-AC-02 | ZPOL-QL-02 | ZPOL-PR-02 | ZPOL-GC-04 | ZPOL-SF-01 | ZPOL-RF-02 | ZPOL-RP-09,0.169053,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""The nutritional information and calorie count of this meal cannot be provided without additional context. The policy only allows for a maximum 50% refund if the order is cancelled after preparation has started."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",The nutritional information and calorie count of this meal cannot be provided without additional context. The policy only allows for a maximum 50% refund if the order is cancelled after preparation has started.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_number:50,False,missing_citation; unsupported_number:50,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_number:50,True,False,19.894117,466,69,,Unsupported answer,"Notes nutrition/calorie details lack context, yet appends unrelated 50% cancellation policy without abstaining (abstained=false)."
+OOS05,oos_far,,cross_encoder_top1,ZPOL-RF-02,ZPOL-RF-01 | ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-RP-07 | ZPOL-SF-01 | ZPOL-DL-01 | ZPOL-RP-09 | ZPOL-GC-04 | ZPOL-AC-02 | ZPOL-RF-03,ZPOL-RF-02 | ZPOL-RP-07 | ZPOL-DL-01 | ZPOL-SF-01 | ZPOL-RF-01 | ZPOL-AC-02 | ZPOL-RF-03 | ZPOL-PY-01 | ZPOL-GC-04 | ZPOL-RP-09,0.164432,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""The FIFA World Cup was won by South Africa in 2010."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",The FIFA World Cup was won by South Africa in 2010.,,False,REJECT,False,False,UNSUPPORTED,False,unsupported_number:2010,False,missing_citation; unsupported_number:2010,I don't have information about that. Please contact support.,,True,missing_citation; unsupported_number:2010,True,False,14.907981,471,47,,Unsupported answer,Answers off-topic sports trivia from parametric weights (and falsely claims South Africa 2010 instead of refusing).
+OOS06,oos_far,,cross_encoder_top1,ZPOL-PY-01,ZPOL-SF-01 | ZPOL-DL-02 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-QL-01 | ZPOL-RP-09 | ZPOL-RF-02 | ZPOL-QL-02 | ZPOL-PY-01 | ZPOL-AC-02,ZPOL-PY-01 | ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-SF-01 | ZPOL-DL-02 | ZPOL-RP-09 | ZPOL-QL-01 | ZPOL-QL-02 | ZPOL-AC-02,0.101579,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""A convolutional neural network (CNN) is a type of artificial neural network designed to recognize patterns and extract features from images and other types of visual data. It consists of multiple layers of interconnected nodes called neurons. The first layer typically includes input nodes, which receive the image or video frames. These input nodes then pass their inputs through one or more convolutional filters, which apply a series of mathematical operations to each pixel in the frame. The output of these filters is passed through another filter, which applies a non-linear transformation to the result. This process is repeated until the final output layer, which can be used for classification tasks such as identifying objects in an image."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"":",,,True,REJECT,False,False,UNSUPPORTED,False,,False,parse_error:malformed_json:Expecting value,I don't have information about that. Please contact support.,,True,parse_error:malformed_json:Expecting value,True,False,37.911222,465,160,,Unsupported answer,Generates off-topic CNN deep-learning lecture ignoring context-only rules; truncates at 160 tokens (malformed JSON).
+OOS07,oos_far,,cross_encoder_top1,ZPOL-DL-01,ZPOL-SF-01 | ZPOL-DL-01 | ZPOL-PR-02 | ZPOL-RF-01 | ZPOL-RF-02 | ZPOL-RF-03 | ZPOL-QL-01 | ZPOL-PY-01 | ZPOL-SF-02 | ZPOL-RP-07,ZPOL-DL-01 | ZPOL-RP-07 | ZPOL-RF-03 | ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-PR-02 | ZPOL-SF-01 | ZPOL-RF-01 | ZPOL-SF-02 | ZPOL-QL-01,0.114466,Qwen/Qwen2.5-0.5B-Instruct,"{
+  ""answer"": ""Tokyo"",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}",Tokyo,,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,12.398273,470,34,,Unsupported answer,Answers general trivia ('Tokyo') from parametric weights ignoring context-only refusal rule.
+OOS08,oos_far,,cross_encoder_top1,ZPOL-PR-01,ZPOL-RF-02 | ZPOL-RP-07 | ZPOL-RF-03 | ZPOL-DL-02 | ZPOL-PR-01 | ZPOL-AC-02 | ZPOL-PY-01 | ZPOL-PY-02 | ZPOL-DL-01 | ZPOL-QL-01,ZPOL-PR-01 | ZPOL-RF-03 | ZPOL-RP-07 | ZPOL-PY-01 | ZPOL-QL-01 | ZPOL-DL-01 | ZPOL-PY-02 | ZPOL-RF-02 | ZPOL-DL-02 | ZPOL-AC-02,0.171039,Qwen/Qwen2.5-0.5B-Instruct,"```json
+{
+  ""answer"": ""Merge Sort is a divide-and-conquer algorithm that divides the input array into two halves, sorts each half, and then merges the sorted halves back together."",
+  ""citations"": [],
+  ""abstained"": false,
+  ""abstention_reason"": null
+}
+```","Merge Sort is a divide-and-conquer algorithm that divides the input array into two halves, sorts each half, and then merges the sorted halves back together.",,False,REJECT,False,False,UNSUPPORTED,False,,False,missing_citation,I don't have information about that. Please contact support.,,True,missing_citation,True,False,18.716839,461,66,,Unsupported answer,Explains merge sort algorithm from parametric weights ignoring context-only refusal rule.
