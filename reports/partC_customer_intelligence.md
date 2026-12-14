@@ -32,6 +32,10 @@ WCSS decreases sharply from 3587.043 at K=2 to 900.643 at K=3, after which the r
 
 Both metrics support selecting three customer segments.
 
+![K-Means Elbow and Dunn Index](figures/partC/kmeans_elbow_and_dunn.png)
+
+*Figure 1 (`scripts/partC_visualisations.py`): WCSS declines sharply from `3,587.0` at `K=2` to `900.6` at `K=3` before flattening (`811.8` to `667.2`), while the Dunn Index peaks at `0.3342` at `K=3` before dropping to `0.0108–0.0282` for `K >= 4`.*
+
 ### 1.3 Customer Segment Profiles
 
 The following profiles use the original, unscaled feature values.
@@ -95,6 +99,14 @@ Three principal components are required to explain at least 95% of the variance.
 **PCA limitations:**
 
 PCA creates linear combinations of the original features, so it may not preserve nonlinear relationships or all aspects of the original cluster structure. The first two components retain 93.87% of the variance, meaning some information is omitted, and PCA maximises variance rather than cluster separation.
+
+![PCA Explained Variance](figures/partC/pca_explained_variance.png)
+
+*Figure 2 (`scripts/partC_visualisations.py`): `PC1` (`53.41%`) and `PC2` (`40.46%`) retain `93.87%` of variance, while adding `PC3` (`3.37%`) clears the `95%` threshold at `97.24%`.*
+
+![Customer Segments in 2D PCA Projection](figures/partC/pca_customer_clusters.png)
+
+*Figure 3 (`scripts/partC_visualisations.py`): All `1,800` customers from `data/customer_segments.csv` projected into the `PC1–PC2` plane with exact saved centroids from `reports/partC_pca_centroids.csv` overlaid (`max abs diff = 4.441e-16`), illustrating clear spatial separation between the three segments.*
 
 ---
 
