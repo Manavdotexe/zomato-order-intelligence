@@ -574,7 +574,10 @@ docker inspect --format "{{.State.Health.Status}}" zomato-order-intelligence-api
 
 The image includes the application (`app/`, `src/`, `mlops/`, `guardrails/`), saved model artifacts (`models/`), required reference data (`data/restaurants.csv`, `data/help_center.json`), and the persisted ChromaDB store (`chroma_store/`), plus a built-in `HEALTHCHECK` against `/health`. Offline/experimental `prompts/` are excluded because `/support/ask` serves policy-grounded retrieval responses without a generative LLM. Python dependencies install during `docker build`, whereas the Hugging Face embedding (`sentence-transformers/all-MiniLM-L6-v2`) and cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) models are not baked into the image and download on the first `/support/ask` request unless cached or mounted at runtime.
 
-> **Verification note:** `Dockerfile` static hardening and `HEALTHCHECK` configuration were reviewed locally, but live `docker build`, container startup, and runtime `State.Health.Status` remain **UNVERIFIED** on this Windows host because Docker Desktop's Linux engine daemon (`dockerDesktopLinuxEngine`) was unavailable.
+> **Verified container deployment (15 December 2026):**
+> - **Build verification:** `docker build -t zomato-order-intelligence:1.0.0 .` succeeded (`Image ID: 4080bfc32cb7`).
+> - **Container health verification:** Container `ed76bca60a0c` (`zomato-order-intelligence-api`) transitioned to Docker `HEALTHCHECK` status `healthy` on `/health`.
+> - **Live endpoint & model verification:** All 10 checked HTTP routes (`GET /`, `/health`, `/info`, `/docs`, `/redoc`, `/openapi.json`, `/metrics`, `POST /predict/eta`, `POST /predict/cancel-risk`, `POST /support/ask`) returned `200 OK`; `/info` and `/predict/cancel-risk` reported the canonical `0.58` threshold; `/support/ask` initialised its Hugging Face embedding and cross-encoder models (`sentence-transformers/all-MiniLM-L6-v2`, `cross-encoder/ms-marco-MiniLM-L-6-v2`) against an active network connection and returned a grounded policy response with one source (`ZPOL-DL-01`); and `/metrics` returned live monitoring counters and latency percentiles. Note that Docker requires internet access or a pre-populated/mounted Hugging Face cache on first `/support/ask` execution rather than downloading models offline.
 
 ---
 
@@ -655,7 +658,7 @@ Cancellation-risk predictions are decision-support signals. They must not indepe
 | Local generative LLM (`0.5B`) | `Qwen/Qwen2.5-0.5B-Instruct` CPU singleton for ticket triage (`app/triage.py`), experimental judge (`src/llm_judge.py`), and preserved offline RAG prototypes (`src/guarded_rag.py`) |
 | API | FastAPI and Uvicorn |
 | Monitoring | Local six-field JSONL logs (`mlops/monitor_predictions.py`) and in-process metrics (`mlops/monitoring.py`) |
-| Containerisation | Docker (hardened `Dockerfile`; runtime build/healthcheck unverified without Docker daemon) |
+| Containerisation | Docker (hardened `Dockerfile` with `/health` `HEALTHCHECK`; build, `healthy` container, and 10 live endpoints verified on 15 December 2026) |
 | Drift evaluation | Offline train/test KS + PSI comparison (`mlops/detect_data_drift.py` / `mlops/drift.py`) |
 
 All local models run on CPU after initial Hugging Face downloads without paid external LLM API keys.
@@ -671,7 +674,7 @@ All local models run on CPU after initial Hugging Face downloads without paid ex
 - Five-city fairness audit flags `Selection Ratio = 0.6955 < 0.80` (`Mumbai` `0.1981` vs. `Delhi` `0.1378`) and lacks protected demographic attributes.
 - Offline drift results do not establish live production traffic behaviour, and privacy-safe JSONL logs omit raw features.
 - Model thresholds (`0.58`) and assumed business costs (`₹120 / ₹15`) require validation with real operational stakeholders before deployment.
-- Live Docker container build, startup, `HEALTHCHECK`, and container-network Hugging Face download remain **UNVERIFIED** while the Docker Desktop Linux engine is unavailable on the host.
+- Containerised `/support/ask` does not bake Hugging Face retrieval weights into the image; first execution inside Docker requires outbound internet access or a pre-populated/mounted Hugging Face cache.
 - Human oversight is required for consequential operational decisions.
 
 ---

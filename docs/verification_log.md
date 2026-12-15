@@ -71,3 +71,17 @@ Middleware latency and TestClient round-trip latency are different measurements.
 ## Final result
 
 **PASS**
+
+---
+
+# Part E - Live Docker Build & Runtime Verification (15 December 2026)
+
+- **Build verification:** `docker build -t zomato-order-intelligence:1.0.0 .` succeeded (`Image ID: 4080bfc32cb7`).
+- **Container startup & health verification:** Container `ed76bca60a0c` (`zomato-order-intelligence-api`, `0.0.0.0:8000->8000/tcp`) reported Docker `HEALTHCHECK` status `healthy` against `GET /health`.
+- **Live HTTP endpoint verification (10/10 returned `HTTP 200`):**
+  - `GET /`, `GET /health`, `GET /info`, `GET /docs`, `GET /redoc`, `GET /openapi.json`
+  - `POST /predict/eta` (valid `OrderRequest` → `eta_minutes: 61.49960339176765`)
+  - `POST /predict/cancel-risk` (verified canonical `threshold: 0.58`, `cancel_probability: 0.33258646726608276`)
+  - `POST /support/ask` (initialised Hugging Face `sentence-transformers/all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L-6-v2` models and returned grounded policy `ZPOL-DL-01` with one supporting source)
+  - `GET /metrics` (`total_predictions: 2`, `total_errors: 0`, `cancellation_flag_rate: 0.0`, `latency.count: 2`)
+- **Operational requirement:** Because Hugging Face weights are not baked into the image, first-run `/support/ask` inside the container requires internet access or a pre-populated/mounted Hugging Face cache.
