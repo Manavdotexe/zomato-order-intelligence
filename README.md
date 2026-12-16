@@ -85,6 +85,7 @@ zomato-order-intelligence/
 | `mlops/detect_data_drift.py` / `mlops/drift.py` | Offline KS + PSI input-distribution drift analysis |
 | `scripts/release_gates.py` / `mlops/pipeline_gates.py` | Data, model and output release checks |
 | `mlops/fairness_by_city.py` / `mlops/fairness_confidence_intervals.py` | Five-city fairness audit and bootstrap confidence intervals |
+| `mlops/fairness_threshold_sensitivity.py` | Descriptive five-city cancellation threshold sensitivity sweep and stratified bootstrap CIs |
 
 ---
 
@@ -378,11 +379,12 @@ python mlops/drift.py
 
 Result: Compares reference training data with the held-out test data and generates drift metrics and a report. This is an offline comparison, not a live production traffic monitor.
 
-Run the five-city fairness audit and bootstrap CIs:
+Run the five-city fairness audit, bootstrap CIs, and descriptive threshold sensitivity analysis:
 
 ```powershell
-python mlops/fairness_by_city.py
-python mlops/fairness_confidence_intervals.py
+.\.venv\Scripts\python.exe mlops/fairness_by_city.py
+.\.venv\Scripts\python.exe mlops/fairness_confidence_intervals.py
+.\.venv\Scripts\python.exe mlops/fairness_threshold_sensitivity.py
 ```
 
 Primary reports:
@@ -391,6 +393,7 @@ Primary reports:
 - `reports/partE_monitoring_verification.md`
 - `reports/partE_drift_report.md`
 - `reports/partE_fairness_audit.md`
+- `reports/partE_fairness_threshold_sensitivity.md` (`reports/partE_fairness_threshold_sensitivity_summary.csv`, `reports/partE_fairness_threshold_sensitivity_by_city.csv`)
 - `reports/partE_eta_model_card.md`
 - `reports/partE_cancellation_model_card.md`
 - `reports/partE_mlp_challenger_card.md`
@@ -589,7 +592,7 @@ Run the automated test suite from the repository root:
 python -m pytest -q
 ```
 
-Result: Executes the project's 109 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates.
+Result: Executes the project's 116 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates/fairness threshold sensitivity (`tests/test_partE_fairness_sensitivity.py`).
 
 Run the standalone API parity verification script directly from the repository root (no manual `PYTHONPATH` required):
 
@@ -631,6 +634,7 @@ The drift workflow compares a reference dataset with a comparison dataset using 
 
 The project documents:
 - Five-city fairness metrics (`Selection Ratio = 0.6955 < 0.80` flagged; `DPD = 0.0603`; `EOD = 0.1964`) with 2,000-resample bootstrap CIs and group-level limitations.
+- City-level fairness threshold sensitivity analysis (`mlops/fairness_threshold_sensitivity.py`, `reports/partE_fairness_threshold_sensitivity.md`, CSVs `reports/partE_fairness_threshold_sensitivity_summary.csv` and `reports/partE_fairness_threshold_sensitivity_by_city.csv`, verified by `tests/test_partE_fairness_sensitivity.py`) sweeping thresholds `[0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.58, 0.60, 0.65, 0.70]` with 2,000 within-city stratified bootstrap resamples (`seed=42`, 95% percentile CIs). At canonical threshold `0.58`, `selection_ratio = 0.6955` is flagged by the `< 0.80` screening rule (`9` of `10` thresholds are flagged); `0.30` clears the screening rule (`0.8095`) but raises estimated cost from `₹6,183.11/1,000` (`306` false positives) to `₹7,594.06/1,000` (`883` false positives). These test-set results are strictly descriptive — not proof of fairness or bias and not a basis for changing the `0.58` production threshold.
 - Data-field privacy classification and identifier-free log minimisation.
 - Model cards (`eta`, `cancel_risk`, `mlp_challenger`) and three formal model-selection decision records.
 - Risk register (`R01–R10`) and three-band human-oversight policy (`<0.30` Low, `0.30–<0.58` Medium proactive confirmation, `>=0.58` High human support call).
