@@ -454,9 +454,7 @@ See `reports/partC_customer_intelligence.md` for detailed results and figures.
 
 ## 7. Running the API Locally
 
-The saved model artifacts and support retrieval resources must be available before running the application.
-
-Build the ChromaDB index if it is not present:
+The saved model artifacts must be available before running the application, and `/support/ask` requires the local `chroma_store/` retrieval index (gitignored via `.gitignore`). On a fresh clone, build `chroma_store/` once first (requires network access or cached `sentence-transformers/all-MiniLM-L6-v2` from Hugging Face Hub; `/support/ask` also uses cached or online `cross-encoder/ms-marco-MiniLM-L-6-v2`):
 
 ```powershell
 python scripts/partD_build_index.py
@@ -537,7 +535,7 @@ Valid `OrderRequest` fields: `restaurant_id > 0`, ISO-8601 `order_ts`, non-empty
 
 ### Example support request
 
-First `/support/ask` request lazily loads ChromaDB plus Hugging Face `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L-6-v2` (downloading weights if not already cached):
+First `/support/ask` request lazily loads the persisted `chroma_store/` index together with `sentence-transformers/all-MiniLM-L6-v2` and `cross-encoder/ms-marco-MiniLM-L-6-v2`:
 
 ```powershell
 $supportBody = @{
@@ -555,6 +553,12 @@ Invoke-RestMethod -Method Post `
 ## 8. Docker Deployment
 
 The project includes a Dockerfile and pinned requirements for containerised execution.
+
+**Fresh-clone prerequisite:** Because `chroma_store/` is gitignored and `Dockerfile` executes `COPY chroma_store/ ./chroma_store/`, generate the local index before building the image (requires network access or a cached `sentence-transformers/all-MiniLM-L6-v2`):
+
+```powershell
+python scripts/partD_build_index.py
+```
 
 Build the image:
 
@@ -586,7 +590,18 @@ The image includes the application (`app/`, `src/`, `mlops/`, `guardrails/`), sa
 
 ## 9. Testing and Verification
 
-Run the automated test suite from the repository root:
+**Fresh-clone prerequisites (required before running the complete `pytest` suite on a new machine):**
+
+1. **Retrieval index (`chroma_store/`):** `chroma_store/` is gitignored and generated locally. Run `python scripts/partD_build_index.py` first (requires internet access or cached `sentence-transformers/all-MiniLM-L6-v2`; `/support/ask` tests in `tests/test_api.py` also use cached or online `cross-encoder/ms-marco-MiniLM-L-6-v2`).
+2. **Cached local Qwen weights:** The suite includes `tests/test_partD_triage_llm.py::test_real_cached_qwen_smoke_inference_zero_and_few_shot`, which loads `Qwen/Qwen2.5-0.5B-Instruct` with `local_files_only=True`. On a fresh machine, pre-populate the local Hugging Face cache with network access first without running the ~5-minute 200-inference evaluation or overwriting `reports/partD_triage_*.csv`:
+
+```powershell
+python -c "from src.llm import get_local_llm; get_local_llm()"
+```
+
+*(Running `python scripts/partD_triage.py` in Section 5.4 also caches `Qwen/Qwen2.5-0.5B-Instruct`, but runs the full 200-inference benchmark and regenerates `reports/partD_triage_*.csv`.)*
+
+Once both prerequisites are present locally, run the automated test suite from the repository root:
 
 ```powershell
 python -m pytest -q
