@@ -276,7 +276,7 @@ Initial configuration:
 | Test RMSE | 6.4959 |
 | Test MAE | 4.9677 |
 
-The Random Forest model achieved substantially better validation performance than the baseline. Its supplementary test evaluation, using the model fitted on the 80% training-fit partition, produced an R² of 0.8060, RMSE of 6.4959 minutes and MAE of 4.9677 minutes. Random Forest was not selected as the final ETA model; Lasso was selected using validation performance. Its supplementary test evaluation, using the model fitted on the 80% training-fit partition, produced an R² of 0.8060, RMSE of 6.4959 minutes and MAE of 4.9677 minutes. Random Forest was not selected as the final ETA model; Lasso was selected using validation performance.
+The Random Forest model achieved substantially better validation performance than the baseline. Its supplementary test evaluation, using the model fitted on the 80% training-fit partition, produced an R² of 0.8060, RMSE of 6.4959 minutes and MAE of 4.9677 minutes. Random Forest was not selected as the final ETA model; Lasso was selected using validation performance.
 
 ### Feature importance
 
