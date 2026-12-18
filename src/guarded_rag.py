@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
@@ -40,6 +40,7 @@ RRF_K = 60
 TOP_K = 10
 DEFAULT_MAX_NEW_TOKENS = 160
 REQUIRED_JSON_KEYS = {"answer", "citations", "abstained", "abstention_reason"}
+BRACKETED_ZPOL_PATTERN = re.compile(r"^\[(ZPOL-[A-Z]{2}-\d{2})\]$")
 
 
 @dataclass(frozen=True)
@@ -240,7 +241,13 @@ def parse_guarded_json(raw_output: str) -> ParsedGeneration:
         )
 
     clean_answer = " ".join(answer.strip().split())
-    clean_citations = [c.strip() for c in citations]
+    clean_citations: list[str] = []
+    for raw_citation in citations:
+        stripped_citation = raw_citation.strip()
+        bracket_match = BRACKETED_ZPOL_PATTERN.match(stripped_citation)
+        clean_citations.append(
+            bracket_match.group(1) if bracket_match else stripped_citation
+        )
 
     return ParsedGeneration(
         answer=clean_answer,
@@ -383,6 +390,7 @@ def answer_with_guarded_rag(
     prompt_path: Path = GUARDED_PROMPT_PATH,
     max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
     local_files_only: bool = True,
+    generate_fn: Callable[..., LLMResult] | None = None,
 ) -> GuardedRAGResponse:
     """
     Generate a structured answer using genuine LLM inference and verify it.
@@ -400,13 +408,19 @@ def answer_with_guarded_rag(
     retrieved_ids = [d["doc_id"] for d in retrieval_context.retrieved_docs]
 
     try:
-        llm_res: LLMResult = generate_text(
-            formatted_prompt,
-            max_new_tokens=max_new_tokens,
-            local_files_only=local_files_only,
-            allow_fallback=False,
-            use_fallback=False,
-        )
+        if generate_fn is not None:
+            llm_res = generate_fn(
+                formatted_prompt,
+                max_new_tokens=max_new_tokens,
+            )
+        else:
+            llm_res = generate_text(
+                formatted_prompt,
+                max_new_tokens=max_new_tokens,
+                local_files_only=local_files_only,
+                allow_fallback=False,
+                use_fallback=False,
+            )
     except (LLMInferenceError, Exception) as exc:
         verification = verify_grounded_answer(
             question=question,

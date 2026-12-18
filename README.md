@@ -215,7 +215,7 @@ Primary reports and figures:
 - `reports/partA_data_audit.md`
 - `reports/partA_eda.md`
 - `reports/partA_hypothesis_tests.md`
-- `reports/figures/partA/*.png`
+- `reports/figures/partA/*.png` (gitignored; regenerate locally with `python scripts/partA_visualisations.py`)
 
 ### 5.2 Part B — Predictive Modelling
 
@@ -285,7 +285,7 @@ Result: Produces customer segments, segment profiles, anomaly evaluation, recomm
 
 Primary report and figures:
 - `reports/partC_customer_intelligence.md`
-- `reports/figures/partC/*.png`
+- `reports/figures/partC/*.png` (gitignored; regenerate locally with `python scripts/partC_visualisations.py`)
 
 ### 5.4 Part D — Support Assistant
 
@@ -607,7 +607,7 @@ Once both prerequisites are present locally, run the automated test suite from t
 python -m pytest -q
 ```
 
-Result: Executes the project's 116 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates/fairness threshold sensitivity (`tests/test_partE_fairness_sensitivity.py`).
+Result: Executes the project's 131 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates/fairness threshold sensitivity (`tests/test_partE_fairness_sensitivity.py`).
 
 Run the standalone API parity verification script directly from the repository root (no manual `PYTHONPATH` required):
 

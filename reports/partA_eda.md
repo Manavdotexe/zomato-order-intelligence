@@ -29,15 +29,15 @@ Correlation measures linear association, not causation.
 
 ## 4. Visualisations
 
-All Part A figures are generated reproducibly by `scripts/partA_visualisations.py` from `data/train_enriched.csv` (`n=9,568`) and `reports/partA_city_weather_aggregation.csv`:
+All Part A figures are generated reproducibly into `reports/figures/partA/` (excluded from Git via `.gitignore`; regenerate locally with `python scripts/partA_visualisations.py` after installing `requirements-visualization.txt`) from `data/train_enriched.csv` (`n=9,568`) and `reports/partA_city_weather_aggregation.csv`:
 
-1. **Delivery Time Distribution:** ![Delivery Time Distribution](figures/partA/delivery_time_distribution.png)
+1. **Delivery Time Distribution** (`reports/figures/partA/delivery_time_distribution.png`):
    - `delivery_time_min` has a mild right tail (`skew = 0.7173`, mean `53.92 min`, median `52.10 min`).
-2. **Order Value Distribution & Log Transformation:** ![Order Value Skewness Reduction](figures/partA/order_value_distribution_log.png)
+2. **Order Value Distribution & Log Transformation** (`reports/figures/partA/order_value_distribution_log.png`):
    - High-value outlier orders create strong positive skewness (`10.5778`, raw mean `₹1,017.1` vs. median `₹712.0`); applying `log1p` compresses the extreme right tail and reduces skewness to `0.6741`.
-3. **Numeric Correlation Heatmap:** ![Numeric Correlation Heatmap](figures/partA/numeric_correlation_heatmap.png)
+3. **Numeric Correlation Heatmap** (`reports/figures/partA/numeric_correlation_heatmap.png`):
    - Among non-leaky features, `distance_km` (`r = 0.78`), `prep_time_min` (`r = 0.37`), and restaurant `avg_prep_min` (`r = 0.33`) exhibit the strongest positive linear associations with `delivery_time_min`, whereas `items` and `order_value_inr` (`r = 0.88`) and `prep_time_min` and `avg_prep_min` (`r = 0.85`) are strongly collinear pairs.
-4. **City & Weather Comparison:** ![City and Weather Performance Breakdown](figures/partA/city_weather_delivery_and_cancellation.png)
+4. **City & Weather Comparison** (`reports/figures/partA/city_weather_delivery_and_cancellation.png`):
    - Mean delivery time rises consistently from clear weather (`~51.4–51.7 min`) to rain (`~56.7–58.1 min`) and heavy rain (`~64.6–67.7 min`) across all five cities, while cancellation rates roughly double to triple during `heavy_rain` (`11.8%–16.4%`) relative to `clear` weather (`5.1%–7.3%`).
 
 ## 5. Interpretation

@@ -810,3 +810,228 @@ def test_32_phase43c_correct_answer_eligible_for_pass_end_to_end(monkeypatch):
     assert res.final_citations == ["ZPOL-RP-07"]
     assert "ZPOL-SF-01" in captured["prompt"]
     assert '"citations": ["ZPOL-SF-01"]' in captured["prompt"]
+
+
+def test_33_phase_d1_q11_qualified_allergy_caveat_passes():
+    res = verify_grounded_answer(
+        question="I am allergic to peanuts, can the kitchen be told?",
+        answer=(
+            "Yes, customers with a declared allergy can flag it at checkout; "
+            "the restaurant is notified but cross-contact cannot be guaranteed."
+        ),
+        citations=["ZPOL-QL-02"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=[DOCS["ZPOL-QL-02"]],
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert res.passed is True
+    assert res.verification_status == "PASS"
+    assert res.contradiction_detected is False
+    assert "self_contradictory_answer" not in res.rejection_reasons
+
+
+def test_34_phase_d1_genuine_self_contradictions_still_rejected():
+    cod_mixed = verify_grounded_answer(
+        question="Can I pay cash for a 4,500 rupee party order?",
+        answer=(
+            "Yes, you can pay cash for orders above INR 3,000, though "
+            "cash on delivery is not available."
+        ),
+        citations=["ZPOL-PY-02"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=[DOCS["ZPOL-PY-02"]],
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert cod_mixed.passed is False
+    assert cod_mixed.contradiction_detected is True
+    assert "self_contradictory_answer" in cod_mixed.rejection_reasons
+
+    allergy_flipped_mixed = verify_grounded_answer(
+        question="Can the kitchen be told about my allergy?",
+        answer=(
+            "Yes, the restaurant will ensure cross-contact is prevented, "
+            "although cross-contact cannot be guaranteed."
+        ),
+        citations=["ZPOL-QL-02"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=[DOCS["ZPOL-QL-02"]],
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert allergy_flipped_mixed.passed is False
+    assert allergy_flipped_mixed.contradiction_detected is True
+    assert "self_contradictory_answer" in allergy_flipped_mixed.rejection_reasons
+
+    invented_prohibition = verify_grounded_answer(
+        question="My food came 40 minutes later than promised, do I get anything?",
+        answer=(
+            "Yes, a delay credit of INR 75 is added to the wallet, "
+            "though it is not available."
+        ),
+        citations=["ZPOL-DL-01"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=[DOCS["ZPOL-DL-01"]],
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert invented_prohibition.passed is False
+    assert invented_prohibition.contradiction_detected is True
+    assert "self_contradictory_answer" in invented_prohibition.rejection_reasons
+
+
+def test_35_phase_d4b_harmless_bracket_normalization_preserves_strict_verification(monkeypatch):
+    q = "My food came 40 minutes later than promised, do I get anything?"
+    ctx = _make_context(q, ["ZPOL-DL-01"])
+    captured: dict = {}
+    _mock_generate(
+        monkeypatch,
+        json.dumps(
+            {
+                "answer": (
+                    "If delivery exceeds the promised arrival time by more than "
+                    "30 minutes, a delay credit of INR 75 is added to the wallet."
+                ),
+                "citations": ["[ZPOL-DL-01]"],
+                "abstained": False,
+                "abstention_reason": None,
+            }
+        ),
+        capture=captured,
+    )
+    res = answer_with_guarded_rag(q, ctx, corpus_doc_ids=CORPUS_IDS)
+    assert res.parsed_citations == ["ZPOL-DL-01"]
+    assert res.verification.passed is True
+    assert res.final_abstained is False
+    assert res.final_citations == ["ZPOL-DL-01"]
+    assert "ZPOL-RF-03" in captured["prompt"]
+    assert "after preparation has started" in captured["prompt"]
+
+    # Direct verifier remains strict if unnormalized bracketed citation reaches it.
+    direct = verify_grounded_answer(
+        question=q,
+        answer="A delay credit of INR 75 is added to the wallet.",
+        citations=["[ZPOL-DL-01]"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=[DOCS["ZPOL-DL-01"]],
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert direct.passed is False
+    assert direct.citation_valid is False
+    assert "invalid_citation_format:[ZPOL-DL-01]" in direct.rejection_reasons
+
+    # Bracketed fabricated, out-of-context, malformed, and double-bracket IDs are still rejected.
+    for bad_cite, expected_prefix in [
+        ("[ZPOL-XX-99]", "fabricated_citation_id:ZPOL-XX-99"),
+        ("[ZPOL-RF-02]", "citation_in_corpus_but_not_supplied_context:ZPOL-RF-02"),
+        ("[ZPOL-FAKE-99]", "invalid_citation_format:[ZPOL-FAKE-99]"),
+        ("[[ZPOL-DL-01]]", "invalid_citation_format:[[ZPOL-DL-01]]"),
+    ]:
+        _mock_generate(
+            monkeypatch,
+            json.dumps(
+                {
+                    "answer": "A delay credit of INR 75 is added to the wallet.",
+                    "citations": [bad_cite],
+                    "abstained": False,
+                    "abstention_reason": None,
+                }
+            ),
+        )
+        bad_res = answer_with_guarded_rag(q, ctx, corpus_doc_ids=CORPUS_IDS)
+        assert bad_res.verification.passed is False
+        assert bad_res.verification.citation_valid is False
+        assert expected_prefix in bad_res.verification.rejection_reasons
+        assert bad_res.final_abstained is True
+        assert bad_res.final_answer == CANONICAL_REFUSAL
+
+
+def test_36_phase_d4c_q12_negated_both_coupon_codes_passes_while_affirmation_fails():
+    q = "I have two coupon codes, can both be applied to one order?"
+    docs = [DOCS["ZPOL-PR-01"]]
+
+    # Exact Phase D4B wording no longer triggers false policy_inversion REJECT
+    # (novel tokens ['cannot', 'per', 'used'] still trigger strict MANUAL_REVIEW_REQUIRED).
+    d4b_negated = verify_grounded_answer(
+        question=q,
+        answer="Both coupon codes cannot be applied to one order as only one promo code can be used per order.",
+        citations=["ZPOL-PR-01"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=docs,
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert d4b_negated.contradiction_detected is False
+    assert "policy_inversion:prohibited_action_affirmed" not in d4b_negated.rejection_reasons
+    assert "self_contradictory_answer" not in d4b_negated.rejection_reasons
+    assert d4b_negated.verification_status == "MANUAL_REVIEW_REQUIRED"
+
+    # Negated phrasing without >=3 novel paraphrase tokens PASSes cleanly.
+    negated_passive = verify_grounded_answer(
+        question=q,
+        answer="Both coupon codes cannot be applied to an order; only one promo code can be applied.",
+        citations=["ZPOL-PR-01"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=docs,
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert negated_passive.passed is True
+    assert negated_passive.verification_status == "PASS"
+    assert negated_passive.contradiction_detected is False
+
+    negated_active = verify_grounded_answer(
+        question=q,
+        answer="You cannot apply both coupon codes; only one promo code can be applied to an order.",
+        citations=["ZPOL-PR-01"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=docs,
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert negated_active.passed is True
+    assert negated_active.verification_status == "PASS"
+
+    # Prohibited affirmations must still be REJECTed.
+    affirmed = verify_grounded_answer(
+        question=q,
+        answer="Both coupon codes can be applied to one order.",
+        citations=["ZPOL-PR-01"],
+        abstained=False,
+        abstention_reason=None,
+        supplied_context_docs=docs,
+        corpus_doc_ids=CORPUS_IDS,
+    )
+    assert affirmed.passed is False
+    assert affirmed.contradiction_detected is True
+    assert "policy_inversion:prohibited_action_affirmed" in affirmed.rejection_reasons
+
+
+def test_37_phase_d4c_q03_prompt_example_and_qualified_post_prep_answer_pass(monkeypatch):
+    q = "The restaurant already started cooking and I cancelled, what do I get back?"
+    ctx = _make_context(q, ["ZPOL-RF-03", "ZPOL-RF-02"], strategy="rrf_top3")
+    captured: dict = {}
+    _mock_generate(
+        monkeypatch,
+        json.dumps(
+            {
+                "answer": (
+                    "When an order is cancelled after preparation has started, "
+                    "it receives a refund of at most 50 percent of the food value."
+                ),
+                "citations": ["ZPOL-RF-03"],
+                "abstained": False,
+                "abstention_reason": None,
+            }
+        ),
+        capture=captured,
+    )
+    res = answer_with_guarded_rag(q, ctx, corpus_doc_ids=CORPUS_IDS)
+    assert "Example 3" in captured["prompt"]
+    assert "after preparation has started" in captured["prompt"]
+    assert res.verification.passed is True
+    assert res.verification.verification_status == "PASS"
+    assert res.final_abstained is False
+    assert res.final_citations == ["ZPOL-RF-03"]

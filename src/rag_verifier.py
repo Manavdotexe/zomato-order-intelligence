@@ -254,6 +254,21 @@ def _extract_unsupported_claims(
     return claims
 
 
+_NEGATED_BOTH_COUPONS_RE = re.compile(
+    r"(?:\b(?:cannot|can't|can not|do not|don't|never|not|unable to)\s+"
+    r"(?:apply|use|stack|combine)\s+both coupon codes\b"
+    r"|\bboth coupon codes\s+"
+    r"(?:cannot|can't|can not|may not|will not|won't|must not|should not|are not|aren't|is not|isn't)"
+    r"\s+(?:be\s+)?(?:applied|used|allowed|permitted|combined|stacked)\b)"
+)
+
+
+def _has_affirmed_both_coupons(ans: str) -> bool:
+    """Return True when 'both coupon codes' appears without direct local negation."""
+    cleaned = _NEGATED_BOTH_COUPONS_RE.sub(" ", ans)
+    return "both coupon codes" in cleaned
+
+
 def _detect_policy_inversion(answer: str, cited_text: str) -> list[str]:
     """Detect explicit inversions of cited rules or internal self-contradictions."""
     reasons: list[str] = []
@@ -261,19 +276,40 @@ def _detect_policy_inversion(answer: str, cited_text: str) -> list[str]:
     pol = " ".join(cited_text.lower().split())
 
     has_affirmative_start = bool(re.match(r"^(?:yes|sure|certainly)\b", ans))
-    has_prohibition_in_ans = any(
-        phrase in ans
-        for phrase in (
-            "not available",
-            "not allowed",
-            "cannot be guaranteed",
-            "cannot be exchanged",
-            "not permitted",
-            "prohibited",
-            "i don't have information",
-        )
+    affirmed_both_coupons = _has_affirmed_both_coupons(ans)
+    prohibition_phrases = (
+        "not available",
+        "not allowed",
+        "cannot be guaranteed",
+        "cannot be exchanged",
+        "not permitted",
+        "prohibited",
     )
-    if has_affirmative_start and has_prohibition_in_ans:
+    paired_oppositions = (
+        (("not available",), ("is available", "can pay cash", "you can pay")),
+        (
+            ("not allowed",),
+            ("is allowed", "can apply both", "stacking codes is allowed"),
+        ),
+        (
+            ("cannot be guaranteed",),
+            ("will ensure", "can guarantee", "is guaranteed"),
+        ),
+        (("cannot be exchanged",), ("can be exchanged", "exchangeable for cash")),
+        (("not permitted", "prohibited"), ("is permitted", "are permitted")),
+    )
+    has_paired_opposition = any(
+        any(neg in ans for neg in negs) and any(pos in ans for pos in poss)
+        for negs, poss in paired_oppositions
+    ) or ("not allowed" in ans and affirmed_both_coupons)
+    has_unfounded_prohibition = any(
+        phrase in ans and phrase not in pol
+        for phrase in prohibition_phrases
+    )
+    if (
+        has_paired_opposition
+        or (has_affirmative_start and ("i don't have information" in ans or has_unfounded_prohibition))
+    ):
         reasons.append("self_contradictory_answer")
 
     # Rule-specific inversion checks anchored to cited policy restrictions
@@ -288,7 +324,7 @@ def _detect_policy_inversion(answer: str, cited_text: str) -> list[str]:
     if ("not allowed" in pol or "only one" in pol) and (
         has_affirmative_start
         or "can apply both" in ans
-        or "both coupon codes" in ans
+        or affirmed_both_coupons
         or "stacking codes is allowed" in ans
     ):
         reasons.append("policy_inversion:prohibited_action_affirmed")

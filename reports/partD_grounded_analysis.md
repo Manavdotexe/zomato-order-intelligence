@@ -122,3 +122,13 @@ Exact golden-document retrieval accuracy was 81.25%. Far-domain OOS refusal reac
 The results demonstrate the usefulness of hybrid retrieval and similarity-based refusal, while also highlighting the limitations of semantic similarity as a standalone measure of answer correctness.
 
 All results are based on the project's synthetic dataset and should not be interpreted as real-world Zomato performance.
+
+---
+
+## 9. Phase D1 — Near-OOS Threshold Experiment
+
+To test whether cross-encoder logits, score margins, or reranked-top-1 dense similarity could reduce the `3/4` near-OOS false accepts without harming `16/16` golden acceptance, `scripts/partD_near_oos_eval.py` evaluated systematic grids across the same 24 queries:
+
+- **Cross-Encoder logit floor (`dense_max >= 0.25 & ce_top1 >= tau`):** Failed to improve without golden losses. `ms-marco-MiniLM-L-6-v2` assigned strongly negative logits to paraphrased golden policies (`Q08 = -11.2049`, `Q01 = -11.0340`, `Q10 = -10.2006`), so every cutoff above `-11.0` rejected `Q01` and `Q08` (`14/16` golden) before rejecting `OOS01` (`-10.5766`) or `OOS02` (`-11.0034`). `OOS03` (`-2.1251`) outscored `10/16` golden queries.
+- **Cross-Encoder margin (`dense_max >= 0.25 & ce_gap >= tau`):** Rejecting at `ce_gap >= 0.05` dropped `OOS01` (`0.0468`) and `OOS02` (`0.0164`), but also rejected golden `Q01` (`0.0452`, dropping golden acceptance to `15/16`) while still accepting `OOS03` (`ce_gap = 5.7656`).
+- **Reranked-top-1 dense similarity (`dense_reranked >= tau`):** Rejecting `OOS01` (`0.2806`) and `OOS02` (`0.2761`) while retaining `16/16` golden (`Q04 = 0.2941`) occurred only at `0.29` (a `0.0135` gap that already drops `Q04` at `0.30`). Because calibrating a threshold inside a `0.0135` margin on `n=24` would overfit a small sample and `OOS03` (`0.4331`) remains indistinguishable on all retrieval scores, **the existing `0.25` dense threshold remains unchanged** and production `app/main.py` was not modified.
