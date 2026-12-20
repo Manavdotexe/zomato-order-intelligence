@@ -607,7 +607,7 @@ Once both prerequisites are present locally, run the automated test suite from t
 python -m pytest -q
 ```
 
-Result: Executes the project's 131 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates/fairness threshold sensitivity (`tests/test_partE_fairness_sensitivity.py`).
+Result: Executes the project's 141 unit and integration tests across data cleaning, feature engineering, API/offline parity, Part C segmentation/anomaly detection/collaborative filtering (`tests/test_partC.py`), Part D triage/guardrails/RAG/judge, and Part E MLOps/release gates/fairness threshold sensitivity (`tests/test_partE_fairness_sensitivity.py`).
 
 Run the standalone API parity verification script directly from the repository root (no manual `PYTHONPATH` required):
 
